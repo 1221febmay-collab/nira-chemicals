@@ -1,0 +1,1262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NIRA Chemicals V10 — Thermochemical Component Database",
+  "version": "1.0.0",
+  "date": "2026-10-17",
+  "author": "Antigravity (Pair Programming with Bhavesh Singh, Reviewed by Muse)",
+  "standard_reference_state": {
+    "T_ref_K": 298.15,
+    "T_ref_C": 25,
+    "P_ref_bar": 1,
+    "P_ref_atm": 0.986923,
+    "R_gas_constant_J_mol_K": 8.314462618
+  },
+  "default_source": "NIST Chemistry WebBook, NIST Standard Reference Database Number 69 (SRD 69), P.J. Linstrom and W.G. Mallard, Eds., National Institute of Standards and Technology, Gaithersburg MD, 20899, https://doi.org/10.18434/T4D303",
+  "components": {
+    "N2": {
+      "name": "Nitrogen",
+      "formula": "N2",
+      "cas": "7727-37-9",
+      "mw": 28.0134,
+      "mw_source": "IUPAC Standard Atomic Weights 2021 / NIST Chemistry WebBook SRD 69",
+      "phase_std_298": "gas",
+      "critical_properties": {
+        "Tc_K": 126.19,
+        "Pc_bar": 33.958,
+        "source": "NIST Chemistry WebBook SRD 69 (Jacobsen et al., 1986)",
+        "omega": 0.0372,
+        "omega_source": "Poling, Prausnitz, O'Connell (2001) / NIST Chemistry WebBook SRD 69"
+      },
+      "delta_hf_298_15_kj_mol": 0,
+      "delta_hf_source": "CODATA Key Values for Thermodynamics / NIST Chemistry WebBook SRD 69 (Standard state reference element)",
+      "antoine": {
+        "equation": "log10(P) = A - (B / (T + C))",
+        "is_condensable_ambient": false,
+        "A": null,
+        "B": null,
+        "C": null,
+        "T_unit": "K",
+        "P_unit": "bar",
+        "T_min_K": null,
+        "T_max_K": null,
+        "note": "Permanent gas / supercritical at ambient temperatures (Tc = 126.19 K << 298.15 K). Liquid vapor pressure data missing for ambient process conditions.",
+        "source": "NIST Chemistry WebBook SRD 69"
+      },
+      "cp_ideal_gas": {
+        "type": "shomate",
+        "equation": "Cp = A + B*t + C*t^2 + D*t^3 + E/t^2 [J/(mol*K)], t = T / 1000 K",
+        "parameters": {
+          "A": 28.98641,
+          "B": 1.853978,
+          "C": -9.647459,
+          "D": 16.63537,
+          "E": 0.000117,
+          "F": -8.671914,
+          "G": 226.4168,
+          "H": 0
+        },
+        "T_min_K": 100,
+        "T_max_K": 500,
+        "units": "J/(mol*K)",
+        "source": "Chase, M.W., Jr., NIST-JANAF Thermochemical Tables, Fourth Edition, J. Phys. Chem. Ref. Data, Monograph 9, 1998, 1-1951 / NIST SRD 69"
+      }
+    },
+    "O2": {
+      "name": "Oxygen",
+      "formula": "O2",
+      "cas": "7782-44-7",
+      "mw": 31.998,
+      "mw_source": "IUPAC Standard Atomic Weights (Conventional atomic weight 15.999 * 2 = 31.998) / NIST Chemistry WebBook SRD 69",
+      "phase_std_298": "gas",
+      "critical_properties": {
+        "Tc_K": 154.58,
+        "Pc_bar": 50.43,
+        "source": "NIST Chemistry WebBook SRD 69",
+        "omega": 0.0222,
+        "omega_source": "Poling, Prausnitz, O'Connell (2001) / NIST Chemistry WebBook SRD 69"
+      },
+      "delta_hf_298_15_kj_mol": 0,
+      "delta_hf_source": "CODATA Key Values for Thermodynamics / NIST Chemistry WebBook SRD 69 (Standard state reference element)",
+      "antoine": {
+        "equation": "log10(P) = A - (B / (T + C))",
+        "is_condensable_ambient": false,
+        "A": null,
+        "B": null,
+        "C": null,
+        "T_unit": "K",
+        "P_unit": "bar",
+        "T_min_K": null,
+        "T_max_K": null,
+        "note": "Permanent gas / supercritical at ambient conditions (Tc = 154.58 K << 298.15 K). Data missing for ambient vapor pressure.",
+        "source": "NIST Chemistry WebBook SRD 69"
+      },
+      "cp_ideal_gas": {
+        "type": "shomate",
+        "equation": "Cp = A + B*t + C*t^2 + D*t^3 + E/t^2 [J/(mol*K)], t = T / 1000 K",
+        "parameters": {
+          "A": 31.32234,
+          "B": -20.23531,
+          "C": 57.86644,
+          "D": -36.50624,
+          "E": -0.007374,
+          "F": -8.903471,
+          "G": 246.7945,
+          "H": 0
+        },
+        "T_min_K": 100,
+        "T_max_K": 700,
+        "units": "J/(mol*K)",
+        "source": "Chase, M.W., Jr., NIST-JANAF Thermochemical Tables, Fourth Edition, J. Phys. Chem. Ref. Data, Monograph 9, 1998, 1-1951 / NIST SRD 69"
+      }
+    },
+    "Ar": {
+      "name": "Argon",
+      "formula": "Ar",
+      "cas": "7440-37-1",
+      "mw": 39.948,
+      "mw_source": "IUPAC Standard Atomic Weights 2021 / NIST Chemistry WebBook SRD 69",
+      "phase_std_298": "gas",
+      "critical_properties": {
+        "Tc_K": 150.86,
+        "Pc_bar": 48.98,
+        "source": "NIST Chemistry WebBook SRD 69",
+        "omega": 0,
+        "omega_source": "Poling, Prausnitz, O'Connell (2001) / NIST Chemistry WebBook SRD 69"
+      },
+      "delta_hf_298_15_kj_mol": 0,
+      "delta_hf_source": "CODATA Key Values for Thermodynamics / NIST Chemistry WebBook SRD 69 (Standard state reference element)",
+      "antoine": {
+        "equation": "log10(P) = A - (B / (T + C))",
+        "is_condensable_ambient": false,
+        "A": null,
+        "B": null,
+        "C": null,
+        "T_unit": "K",
+        "P_unit": "bar",
+        "T_min_K": null,
+        "T_max_K": null,
+        "note": "Noble gas / supercritical at ambient conditions (Tc = 150.86 K << 298.15 K). Data missing for ambient vapor pressure.",
+        "source": "NIST Chemistry WebBook SRD 69"
+      },
+      "cp_ideal_gas": {
+        "type": "shomate",
+        "equation": "Cp = A + B*t + C*t^2 + D*t^3 + E/t^2 [J/(mol*K)], t = T / 1000 K",
+        "parameters": {
+          "A": 20.786,
+          "B": 2.825911e-7,
+          "C": -1.464191e-7,
+          "D": 1.092131e-8,
+          "E": -3.661371e-8,
+          "F": -6.19735,
+          "G": 179.999,
+          "H": 0
+        },
+        "T_min_K": 298.15,
+        "T_max_K": 6000,
+        "units": "J/(mol*K)",
+        "source": "Chase, M.W., Jr., NIST-JANAF Thermochemical Tables, Fourth Edition, J. Phys. Chem. Ref. Data, Monograph 9, 1998, 1-1951 / NIST SRD 69"
+      }
+    },
+    "H2": {
+      "name": "Hydrogen",
+      "formula": "H2",
+      "cas": "1333-74-0",
+      "mw": 2.01588,
+      "mw_source": "IUPAC Standard Atomic Weights 2021 / NIST Chemistry WebBook SRD 69",
+      "phase_std_298": "gas",
+      "critical_properties": {
+        "Tc_K": 33.19,
+        "Pc_bar": 13.13,
+        "source": "NIST Chemistry WebBook SRD 69",
+        "omega": -0.216,
+        "omega_source": "Poling, Prausnitz, O'Connell (2001) / NIST Chemistry WebBook SRD 69"
+      },
+      "delta_hf_298_15_kj_mol": 0,
+      "delta_hf_source": "CODATA Key Values for Thermodynamics / NIST Chemistry WebBook SRD 69 (Standard state reference element)",
+      "antoine": {
+        "equation": "log10(P) = A - (B / (T + C))",
+        "is_condensable_ambient": false,
+        "A": null,
+        "B": null,
+        "C": null,
+        "T_unit": "K",
+        "P_unit": "bar",
+        "T_min_K": null,
+        "T_max_K": null,
+        "note": "Supercritical at ambient conditions (Tc = 33.19 K << 298.15 K). Data missing for ambient vapor pressure.",
+        "source": "NIST Chemistry WebBook SRD 69"
+      },
+      "cp_ideal_gas": {
+        "type": "shomate",
+        "equation": "Cp = A + B*t + C*t^2 + D*t^3 + E/t^2 [J/(mol*K)], t = T / 1000 K",
+        "parameters": {
+          "A": 33.066178,
+          "B": -11.363417,
+          "C": 11.432816,
+          "D": -2.772874,
+          "E": -0.158558,
+          "F": -9.980797,
+          "G": 172.707974,
+          "H": 0
+        },
+        "T_min_K": 298.15,
+        "T_max_K": 1000,
+        "units": "J/(mol*K)",
+        "source": "Chase, M.W., Jr., NIST-JANAF Thermochemical Tables, Fourth Edition, J. Phys. Chem. Ref. Data, Monograph 9, 1998, 1-1951 / NIST SRD 69"
+      }
+    },
+    "CO": {
+      "name": "Carbon monoxide",
+      "formula": "CO",
+      "cas": "630-08-0",
+      "mw": 28.0101,
+      "mw_source": "IUPAC Standard Atomic Weights 2021 / NIST Chemistry WebBook SRD 69",
+      "phase_std_298": "gas",
+      "critical_properties": {
+        "Tc_K": 132.86,
+        "Pc_bar": 34.94,
+        "source": "NIST Chemistry WebBook SRD 69",
+        "omega": 0.0481,
+        "omega_source": "Poling, Prausnitz, O'Connell (2001) / NIST Chemistry WebBook SRD 69"
+      },
+      "delta_hf_298_15_kj_mol": -110.53,
+      "delta_hf_source": "NIST Chemistry WebBook SRD 69, Chase, 1998 / Cox, Wagman, et al., 1989",
+      "antoine": {
+        "equation": "log10(P) = A - (B / (T + C))",
+        "is_condensable_ambient": false,
+        "A": null,
+        "B": null,
+        "C": null,
+        "T_unit": "K",
+        "P_unit": "bar",
+        "T_min_K": null,
+        "T_max_K": null,
+        "note": "Supercritical at ambient conditions (Tc = 132.86 K << 298.15 K). Data missing for ambient vapor pressure.",
+        "source": "NIST Chemistry WebBook SRD 69"
+      },
+      "cp_ideal_gas": {
+        "type": "shomate",
+        "equation": "Cp = A + B*t + C*t^2 + D*t^3 + E/t^2 [J/(mol*K)], t = T / 1000 K",
+        "parameters": {
+          "A": 25.56759,
+          "B": 6.09613,
+          "C": 4.054656,
+          "D": -2.671301,
+          "E": 0.131021,
+          "F": -118.0089,
+          "G": 227.3665,
+          "H": -110.5271
+        },
+        "T_min_K": 298.15,
+        "T_max_K": 1300,
+        "units": "J/(mol*K)",
+        "source": "Chase, M.W., Jr., NIST-JANAF Thermochemical Tables, Fourth Edition, J. Phys. Chem. Ref. Data, Monograph 9, 1998, 1-1951 / NIST SRD 69"
+      }
+    },
+    "CO2": {
+      "name": "Carbon dioxide",
+      "formula": "CO2",
+      "cas": "124-38-9",
+      "mw": 44.0095,
+      "mw_source": "IUPAC Standard Atomic Weights 2021 / NIST Chemistry WebBook SRD 69",
+      "phase_std_298": "gas",
+      "critical_properties": {
+        "Tc_K": 304.13,
+        "Pc_bar": 73.77,
+        "source": "NIST Chemistry WebBook SRD 69 (Span and Wagner, 1996)",
+        "omega": 0.22394,
+        "omega_source": "Span and Wagner (1996) / NIST Chemistry WebBook SRD 69"
+      },
+      "delta_hf_298_15_kj_mol": -393.51,
+      "delta_hf_source": "CODATA Key Values for Thermodynamics / NIST Chemistry WebBook SRD 69, Chase, 1998",
+      "antoine": {
+        "equation": "log10(P) = A - (B / (T + C))",
+        "is_condensable_ambient": false,
+        "A": 6.81228,
+        "B": 1301.679,
+        "C": -3.494,
+        "T_unit": "K",
+        "P_unit": "bar",
+        "T_min_K": 154,
+        "T_max_K": 196,
+        "note": "Sublimation vapor pressure over solid CO2 (154-196 K). Sublimes at 194.7 K at 1 atm. Supercritical above 31.0 °C (304.13 K). Liquid phase exists only at P > 5.18 bar.",
+        "source": "Meyers, C.H.; Van Dusen, M.S., J. Res. NBS, 1933, 10, 381 / NIST Chemistry WebBook SRD 69"
+      },
+      "cp_ideal_gas": {
+        "type": "shomate",
+        "equation": "Cp = A + B*t + C*t^2 + D*t^3 + E/t^2 [J/(mol*K)], t = T / 1000 K",
+        "parameters": {
+          "A": 24.99735,
+          "B": 55.18696,
+          "C": -33.69137,
+          "D": 7.948387,
+          "E": -0.136638,
+          "F": -403.6075,
+          "G": 228.2431,
+          "H": -393.5224
+        },
+        "T_min_K": 298.15,
+        "T_max_K": 1200,
+        "units": "J/(mol*K)",
+        "source": "Chase, M.W., Jr., NIST-JANAF Thermochemical Tables, Fourth Edition, J. Phys. Chem. Ref. Data, Monograph 9, 1998, 1-1951 / NIST SRD 69"
+      }
+    },
+    "CH3OH": {
+      "name": "Methanol",
+      "formula": "CH3OH",
+      "cas": "67-56-1",
+      "mw": 32.0419,
+      "mw_source": "IUPAC Standard Atomic Weights 2021 / NIST Chemistry WebBook SRD 69",
+      "phase_std_298": "liquid",
+      "critical_properties": {
+        "Tc_K": 512.6,
+        "Pc_bar": 80.9,
+        "source": "NIST Chemistry WebBook SRD 69",
+        "omega": 0.5658,
+        "omega_source": "Poling, Prausnitz, O'Connell (2001) / NIST Chemistry WebBook SRD 69"
+      },
+      "delta_hf_298_15_kj_mol": -200.94,
+      "delta_hf_source": "NIST Chemistry WebBook SRD 69, Pedley, Naylor, et al., 1986 / Chase, 1998 (Standard gas-phase enthalpy of formation)",
+      "antoine": {
+        "equation": "log10(P) = A - (B / (T + C))",
+        "is_condensable_ambient": true,
+        "A": 5.20409,
+        "B": 1581.341,
+        "C": -33.5,
+        "T_unit": "K",
+        "P_unit": "bar",
+        "T_min_K": 288.1,
+        "T_max_K": 356.83,
+        "note": "Ambient and process temperature liquid vapor pressure. Evaluated at 25.0 °C (298.15 K), P_sat = 0.16938 bar = 127.05 mmHg (~127.1 mmHg).",
+        "source": "Ambrose, D.; Sprake, C.H.S., J. Chem. Thermodynam., 1970, 2, 631-645 / NIST Chemistry WebBook SRD 69"
+      },
+      "cp_ideal_gas": {
+        "type": "polynomial",
+        "equation": "Cp = A + B*T + C*T^2 [J/(mol*K)], T in Kelvin",
+        "parameters": {
+          "A": 19.38,
+          "B": 0.0827,
+          "C": -0.0000356,
+          "D": 0
+        },
+        "T_min_K": 273.15,
+        "T_max_K": 1000,
+        "units": "J/(mol*K)",
+        "source": "Glushko Thermocenter, Russian Academy of Sciences / NIST Chemistry WebBook SRD 69 (At 298.15 K, Cp = 44.06 J/(mol*K))"
+      },
+      "entropy_std_298_j_mol_k": 239.81,
+      "entropy_std_source": "Chase, M.W., Jr., NIST-JANAF Thermochemical Tables, Fourth Edition, 1998 / NIST SRD 69",
+      "antoine_process": [
+        {
+          "equation": "log10(P) = A - (B / (T + C))",
+          "A": 5.15853,
+          "B": 1569.613,
+          "C": -34.846,
+          "T_unit": "K",
+          "P_unit": "bar",
+          "T_min_K": 353.5,
+          "T_max_K": 512.63,
+          "note": "High-temperature set; selected by psatAntoine above the 288.1-356.83 K set's range (water-rich VLE points).",
+          "source": "Ambrose, D.; Sprake, C.H.S.; et al., 1975 / NIST Chemistry WebBook SRD 69 (coefficients calculated by NIST from author's data)"
+        }
+      ],
+      "delta_hvap": {
+        "value_kj_mol": 35.21,
+        "at_T_K": 337.7,
+        "basis": "normal boiling point",
+        "note": "Value at 337.7 K; standard (298 K) delta_vapH is 37.6 +/- 0.5 kJ/mol (NIST AVG) and is NOT used for column duties.",
+        "source": "Majer, V.; Svoboda, V., Enthalpies of Vaporization of Organic Compounds, Blackwell, 1985 / NIST Chemistry WebBook SRD 69 phase change data"
+      }
+    },
+    "H2O": {
+      "name": "Water",
+      "formula": "H2O",
+      "cas": "7732-18-5",
+      "mw": 18.0153,
+      "mw_source": "IUPAC Standard Atomic Weights 2021 / NIST Chemistry WebBook SRD 69",
+      "phase_std_298": "liquid",
+      "critical_properties": {
+        "Tc_K": 647.1,
+        "Pc_bar": 220.64,
+        "source": "NIST Chemistry WebBook SRD 69 (Wagner and Pruß, 2002)",
+        "omega": 0.3443,
+        "omega_source": "Wagner and Pruß (2002) / NIST Chemistry WebBook SRD 69"
+      },
+      "delta_hf_298_15_kj_mol": -241.826,
+      "delta_hf_source": "CODATA Key Values for Thermodynamics / NIST Chemistry WebBook SRD 69, Chase, 1998 (Standard gas-phase enthalpy of formation)",
+      "antoine": {
+        "equation": "log10(P) = A - (B / (T + C))",
+        "is_condensable_ambient": true,
+        "A": 5.40221,
+        "B": 1838.675,
+        "C": -31.737,
+        "T_unit": "K",
+        "P_unit": "bar",
+        "T_min_K": 273.15,
+        "T_max_K": 303.15,
+        "note": "Ambient temperature liquid vapor pressure. Evaluated at 25.0 °C (298.15 K), P_sat = 0.031667 bar = 23.75 mmHg. Alternative NIST Stull (1947) fit over 256-373 K yields 23.85 mmHg.",
+        "source": "Bridgeman, O.C.; Aldrich, E.W., J. Heat Transfer, 1964, 86, 279-286 / NIST Chemistry WebBook SRD 69"
+      },
+      "cp_ideal_gas": {
+        "type": "shomate",
+        "equation": "Cp = A + B*t + C*t^2 + D*t^3 + E/t^2 [J/(mol*K)], t = T / 1000 K",
+        "parameters": {
+          "A": 30.092,
+          "B": 6.832514,
+          "C": 6.793435,
+          "D": -2.53448,
+          "E": 0.082139,
+          "F": -250.881,
+          "G": 223.3967,
+          "H": -241.8264
+        },
+        "T_min_K": 298.15,
+        "T_max_K": 1700,
+        "units": "J/(mol*K)",
+        "source": "Chase, M.W., Jr., NIST-JANAF Thermochemical Tables, Fourth Edition, J. Phys. Chem. Ref. Data, Monograph 9, 1998, 1-1951 / NIST SRD 69 (At 298.15 K, Cp = 33.59 J/(mol*K))"
+      },
+      "antoine_process": [
+        {
+          "equation": "log10(P) = A - (B / (T + C))",
+          "A": 5.20389,
+          "B": 1733.926,
+          "C": -39.485,
+          "T_unit": "K",
+          "P_unit": "bar",
+          "T_min_K": 304,
+          "T_max_K": 333,
+          "note": "Process-range set; selected by psatAntoine when T is inside its stated range.",
+          "source": "Bridgeman, O.C.; Aldrich, E.W., J. Heat Transfer, 1964, 86, 279-286 / NIST Chemistry WebBook SRD 69 (coefficients calculated by NIST from author's data)"
+        },
+        {
+          "equation": "log10(P) = A - (B / (T + C))",
+          "A": 5.0768,
+          "B": 1659.793,
+          "C": -45.854,
+          "T_unit": "K",
+          "P_unit": "bar",
+          "T_min_K": 334,
+          "T_max_K": 363,
+          "note": "Process-range set; selected by psatAntoine when T is inside its stated range.",
+          "source": "Bridgeman, O.C.; Aldrich, E.W., J. Heat Transfer, 1964, 86, 279-286 / NIST Chemistry WebBook SRD 69 (coefficients calculated by NIST from author's data)"
+        },
+        {
+          "equation": "log10(P) = A - (B / (T + C))",
+          "A": 5.08354,
+          "B": 1663.125,
+          "C": -45.622,
+          "T_unit": "K",
+          "P_unit": "bar",
+          "T_min_K": 344,
+          "T_max_K": 373,
+          "note": "Process-range set; Antoine inversion at 1.01325 bar gives 373.15 K (normal boiling point), replacing the ambient-fit extrapolation that gave 372.45 K.",
+          "source": "Bridgeman, O.C.; Aldrich, E.W., J. Heat Transfer, 1964, 86, 279-286 / NIST Chemistry WebBook SRD 69 (coefficients calculated by NIST from author's data)"
+        }
+      ],
+      "delta_hvap": {
+        "value_kj_mol": 40.65,
+        "at_T_K": 373.15,
+        "basis": "normal boiling point, 1 atm",
+        "note": "2256.4 kJ/kg at 100 C x 18.0153 g/mol / 1000 = 40.65 kJ/mol.",
+        "source": "IAPWS-95 saturation properties as tabulated in Harvey, A.H., NISTIR 5078, Thermodynamic Properties of Water: Tabulation from the IAPWS Formulation 1995"
+      }
+    },
+    "NH3": {
+      "name": "Ammonia",
+      "formula": "NH3",
+      "cas": "7664-41-7",
+      "mw": 17.0305,
+      "mw_source": "IUPAC Standard Atomic Weights 2021 / NIST Chemistry WebBook SRD 69",
+      "phase_std_298": "gas",
+      "critical_properties": {
+        "Tc_K": 405.4,
+        "Pc_bar": 113.5,
+        "source": "NIST Chemistry WebBook SRD 69",
+        "omega": 0.256,
+        "omega_source": "Poling, Prausnitz, O'Connell (2001) / NIST Chemistry WebBook SRD 69"
+      },
+      "delta_hf_298_15_kj_mol": -45.94,
+      "delta_hf_source": "CODATA Key Values for Thermodynamics / NIST Chemistry WebBook SRD 69, Chase, 1998",
+      "antoine": {
+        "equation": "log10(P) = A - (B / (T + C))",
+        "is_condensable_ambient": true,
+        "A": 4.86886,
+        "B": 1113.928,
+        "C": -10.409,
+        "T_unit": "K",
+        "P_unit": "bar",
+        "T_min_K": 239.6,
+        "T_max_K": 371.5,
+        "note": "Condensable under moderate pressure. Evaluated at 25.0 °C (298.15 K), P_sat = 9.94 bar (~7459 mmHg).",
+        "source": "Stull, D.R., Ind. Eng. Chem., 1947, 39, 517-540 / NIST Chemistry WebBook SRD 69"
+      },
+      "cp_ideal_gas": {
+        "type": "shomate",
+        "equation": "Cp = A + B*t + C*t^2 + D*t^3 + E/t^2 [J/(mol*K)], t = T / 1000 K",
+        "parameters": {
+          "A": 19.99563,
+          "B": 49.77119,
+          "C": -15.37599,
+          "D": 1.921168,
+          "E": 0.189174,
+          "F": -53.30667,
+          "G": 203.8591,
+          "H": -45.89806
+        },
+        "T_min_K": 298.15,
+        "T_max_K": 1400,
+        "units": "J/(mol*K)",
+        "source": "Chase, M.W., Jr., NIST-JANAF Thermochemical Tables, Fourth Edition, J. Phys. Chem. Ref. Data, Monograph 9, 1998, 1-1951 / NIST SRD 69"
+      }
+    },
+    "CH4": {
+      "name": "Methane",
+      "formula": "CH4",
+      "cas": "74-82-8",
+      "mw": 16.0425,
+      "mw_source": "IUPAC Standard Atomic Weights 2021 / NIST Chemistry WebBook SRD 69",
+      "phase_std_298": "gas",
+      "critical_properties": {
+        "Tc_K": 190.56,
+        "Pc_bar": 45.99,
+        "source": "NIST Chemistry WebBook SRD 69",
+        "omega": 0.01142,
+        "omega_source": "Poling, Prausnitz, O'Connell (2001) / NIST Chemistry WebBook SRD 69"
+      },
+      "delta_hf_298_15_kj_mol": -74.87,
+      "delta_hf_source": "CODATA Key Values for Thermodynamics / NIST Chemistry WebBook SRD 69, Chase, 1998",
+      "antoine": {
+        "equation": "log10(P) = A - (B / (T + C))",
+        "is_condensable_ambient": false,
+        "A": null,
+        "B": null,
+        "C": null,
+        "T_unit": "K",
+        "P_unit": "bar",
+        "T_min_K": null,
+        "T_max_K": null,
+        "note": "Supercritical at ambient conditions (Tc = 190.56 K << 298.15 K). Data missing for ambient vapor pressure.",
+        "source": "NIST Chemistry WebBook SRD 69"
+      },
+      "cp_ideal_gas": {
+        "type": "shomate",
+        "equation": "Cp = A + B*t + C*t^2 + D*t^3 + E/t^2 [J/(mol*K)], t = T / 1000 K",
+        "parameters": {
+          "A": -0.703029,
+          "B": 108.4773,
+          "C": -42.52157,
+          "D": 5.862788,
+          "E": 0.678565,
+          "F": -76.84376,
+          "G": 158.7163,
+          "H": -74.8731
+        },
+        "T_min_K": 298.15,
+        "T_max_K": 1300,
+        "units": "J/(mol*K)",
+        "source": "Chase, M.W., Jr., NIST-JANAF Thermochemical Tables, Fourth Edition, J. Phys. Chem. Ref. Data, Monograph 9, 1998, 1-1951 / NIST SRD 69"
+      }
+    },
+    "C6H6": {
+      "name": "Benzene",
+      "formula": "C6H6",
+      "cas": "71-43-2",
+      "mw": 78.1118,
+      "mw_source": "IUPAC Standard Atomic Weights 2021 / NIST Chemistry WebBook SRD 69",
+      "phase_std_298": "liquid",
+      "critical_properties": {
+        "Tc_K": 562.05,
+        "Pc_bar": 48.95,
+        "source": "NIST Chemistry WebBook SRD 69",
+        "omega": 0.2108,
+        "omega_source": "Poling, Prausnitz, O'Connell (2001) / NIST Chemistry WebBook SRD 69"
+      },
+      "delta_hf_298_15_kj_mol": 82.93,
+      "delta_hf_source": "NIST Chemistry WebBook SRD 69, Pedley, Naylor, et al., 1986 / Chase, 1998 (Standard gas-phase enthalpy of formation)",
+      "antoine": {
+        "equation": "log10(P) = A - (B / (T + C))",
+        "is_condensable_ambient": true,
+        "A": 4.01814,
+        "B": 1203.835,
+        "C": -53.226,
+        "T_unit": "K",
+        "P_unit": "bar",
+        "T_min_K": 287.7,
+        "T_max_K": 354.1,
+        "note": "Evaluated at 25.0 °C (298.15 K), P_sat = 0.1269 bar = 95.18 mmHg.",
+        "source": "Willingham, C.B.; Taylor, W.J.; Pignocco, J.M.; Rossini, F.D., J. Res. NBS, 1945, 35, 219 / NIST Chemistry WebBook SRD 69"
+      },
+      "cp_ideal_gas": {
+        "type": "polynomial",
+        "equation": "Cp = A + B*T + C*T^2 + D*T^3 [J/(mol*K)], T in Kelvin",
+        "parameters": {
+          "A": -33.92,
+          "B": 0.4739,
+          "C": -0.0003017,
+          "D": 7.13e-8
+        },
+        "T_min_K": 298.15,
+        "T_max_K": 1500,
+        "units": "J/(mol*K)",
+        "source": "Thermodynamics Research Center (TRC) / NIST Chemistry WebBook SRD 69 (At 298.15 K, Cp = 82.4 J/(mol*K))"
+      },
+      "entropy_std_298_j_mol_k": 269.31,
+      "entropy_std_source": "Chase, M.W., Jr., NIST-JANAF Thermochemical Tables, Fourth Edition, 1998 / NIST SRD 69"
+    },
+    "C7H8": {
+      "name": "Toluene",
+      "formula": "C7H8",
+      "cas": "108-88-3",
+      "mw": 92.1384,
+      "mw_source": "IUPAC Standard Atomic Weights 2021 / NIST Chemistry WebBook SRD 69",
+      "phase_std_298": "liquid",
+      "critical_properties": {
+        "Tc_K": 591.75,
+        "Pc_bar": 41.08,
+        "source": "NIST Chemistry WebBook SRD 69",
+        "omega": 0.264,
+        "omega_source": "Poling, Prausnitz, O'Connell (2001) / NIST Chemistry WebBook SRD 69"
+      },
+      "delta_hf_298_15_kj_mol": 50,
+      "delta_hf_source": "NIST Chemistry WebBook SRD 69, Pedley, Naylor, et al., 1986 / Chase, 1998 (Standard gas-phase enthalpy of formation)",
+      "antoine": {
+        "equation": "log10(P) = A - (B / (T + C))",
+        "is_condensable_ambient": true,
+        "A": 4.23679,
+        "B": 1426.448,
+        "C": -45.957,
+        "T_unit": "K",
+        "P_unit": "bar",
+        "T_min_K": 273.13,
+        "T_max_K": 297.89,
+        "note": "Evaluated at 25.0 °C (298.15 K), P_sat = 0.0379 bar = 28.44 mmHg.",
+        "source": "Besley, L.M.; Bottomley, G.A., J. Chem. Thermodyn., 1974, 6, 577-580 / NIST Chemistry WebBook SRD 69"
+      },
+      "cp_ideal_gas": {
+        "type": "polynomial",
+        "equation": "Cp = A + B*T + C*T^2 + D*T^3 [J/(mol*K)], T in Kelvin",
+        "parameters": {
+          "A": -24.35,
+          "B": 0.5125,
+          "C": -0.0002765,
+          "D": 4.91e-8
+        },
+        "T_min_K": 298.15,
+        "T_max_K": 1500,
+        "units": "J/(mol*K)",
+        "source": "Thermodynamics Research Center (TRC) / NIST Chemistry WebBook SRD 69 (At 298.15 K, Cp = 103.7 J/(mol*K))"
+      },
+      "entropy_std_298_j_mol_k": 320.7,
+      "entropy_std_source": "Chase, M.W., Jr., NIST-JANAF Thermochemical Tables, Fourth Edition, 1998 / NIST SRD 69"
+    },
+    "C2H5OH": {
+      "name": "Ethanol",
+      "formula": "C2H5OH",
+      "cas": "64-17-5",
+      "mw": 46.0684,
+      "mw_source": "IUPAC Standard Atomic Weights 2021 / NIST Chemistry WebBook SRD 69",
+      "phase_std_298": "liquid",
+      "critical_properties": {
+        "Tc_K": 514,
+        "Pc_bar": 61.48,
+        "source": "NIST Chemistry WebBook SRD 69",
+        "omega": 0.645,
+        "omega_source": "Poling, Prausnitz, O'Connell (2001) / NIST Chemistry WebBook SRD 69"
+      },
+      "delta_hf_298_15_kj_mol": -234.8,
+      "delta_hf_source": "NIST Chemistry WebBook SRD 69, Pedley, Naylor, et al., 1986 / Chase, 1998 (Standard gas-phase enthalpy of formation)",
+      "antoine": {
+        "equation": "log10(P) = A - (B / (T + C))",
+        "is_condensable_ambient": true,
+        "A": 5.24677,
+        "B": 1598.673,
+        "C": -46.424,
+        "T_unit": "K",
+        "P_unit": "bar",
+        "T_min_K": 292.77,
+        "T_max_K": 366.63,
+        "note": "Evaluated at 25.0 °C (298.15 K), P_sat = 0.0788 bar = 59.1 mmHg.",
+        "source": "Ambrose, D.; Sprake, C.H.S., J. Chem. Thermodynam., 1970, 2, 631-645 / NIST Chemistry WebBook SRD 69"
+      },
+      "cp_ideal_gas": {
+        "type": "polynomial",
+        "equation": "Cp = A + B*T + C*T^2 [J/(mol*K)], T in Kelvin",
+        "parameters": {
+          "A": 19.9,
+          "B": 0.2096,
+          "C": -0.000103,
+          "D": 0
+        },
+        "T_min_K": 273.15,
+        "T_max_K": 1000,
+        "units": "J/(mol*K)",
+        "source": "Thermodynamics Research Center (TRC) / NIST Chemistry WebBook SRD 69 (At 298.15 K, Cp = 65.64 J/(mol*K))"
+      },
+      "entropy_std_298_j_mol_k": 282.7,
+      "entropy_std_source": "Chao, J., J. Phys. Chem. Ref. Data, 1986, 15, 1369 / NIST Chemistry WebBook SRD 69"
+    },
+    "CH3COOH": {
+      "name": "Acetic acid",
+      "formula": "CH3COOH",
+      "cas": "64-19-7",
+      "mw": 60.052,
+      "mw_source": "IUPAC Standard Atomic Weights 2021 / NIST Chemistry WebBook SRD 69",
+      "phase_std_298": "liquid",
+      "critical_properties": {
+        "Tc_K": 592.7,
+        "Pc_bar": 57.9,
+        "source": "NIST Chemistry WebBook SRD 69",
+        "omega": 0.467,
+        "omega_source": "Poling, Prausnitz, O'Connell (2001) / NIST Chemistry WebBook SRD 69"
+      },
+      "delta_hf_298_15_kj_mol": -432.2,
+      "delta_hf_source": "NIST Chemistry WebBook SRD 69, Pedley, Naylor, et al., 1986 / Chase, 1998 (Standard gas-phase enthalpy of formation)",
+      "antoine": {
+        "equation": "log10(P) = A - (B / (T + C))",
+        "is_condensable_ambient": true,
+        "A": 4.68206,
+        "B": 1642.54,
+        "C": -39.764,
+        "T_unit": "K",
+        "P_unit": "bar",
+        "T_min_K": 290.26,
+        "T_max_K": 391.01,
+        "note": "Evaluated at 25.0 °C (298.15 K), P_sat = 0.0209 bar = 15.7 mmHg.",
+        "source": "McDonald, R.A.; Shrader, S.A.; Stull, D.R., J. Chem. Eng. Data, 1959, 4, 311-313 / NIST Chemistry WebBook SRD 69"
+      },
+      "cp_ideal_gas": {
+        "type": "polynomial",
+        "equation": "Cp = A + B*T + C*T^2 [J/(mol*K)], T in Kelvin",
+        "parameters": {
+          "A": 8.41,
+          "B": 0.2235,
+          "C": -0.000102,
+          "D": 0
+        },
+        "T_min_K": 273.15,
+        "T_max_K": 1000,
+        "units": "J/(mol*K)",
+        "source": "Thermodynamics Research Center (TRC) / NIST Chemistry WebBook SRD 69 (At 298.15 K, Cp = 63.44 J/(mol*K))"
+      },
+      "entropy_std_298_j_mol_k": 282.5,
+      "entropy_std_source": "Chase, M.W., Jr., NIST-JANAF Thermochemical Tables, Fourth Edition, 1998 / NIST SRD 69"
+    },
+    "C2H4": {
+      "name": "Ethylene",
+      "formula": "C2H4",
+      "cas": "74-85-1",
+      "mw": 28.0532,
+      "mw_source": "IUPAC Standard Atomic Weights 2021 / NIST Chemistry WebBook SRD 69",
+      "phase_std_298": "gas",
+      "critical_properties": {
+        "Tc_K": 282.35,
+        "Pc_bar": 50.42,
+        "source": "NIST Chemistry WebBook SRD 69",
+        "omega": 0.0872,
+        "omega_source": "Poling, Prausnitz, O'Connell (2001) / NIST Chemistry WebBook SRD 69"
+      },
+      "delta_hf_298_15_kj_mol": 52.47,
+      "delta_hf_source": "CODATA Key Values for Thermodynamics / NIST Chemistry WebBook SRD 69, Chase, 1998",
+      "antoine": {
+        "equation": "log10(P) = A - (B / (T + C))",
+        "is_condensable_ambient": false,
+        "A": null,
+        "B": null,
+        "C": null,
+        "T_unit": "K",
+        "P_unit": "bar",
+        "T_min_K": null,
+        "T_max_K": null,
+        "note": "Supercritical at 25.0 °C (Tc = 282.35 K = 9.20 °C < 298.15 K). Data missing for ambient liquid vapor pressure.",
+        "source": "NIST Chemistry WebBook SRD 69"
+      },
+      "cp_ideal_gas": {
+        "type": "shomate",
+        "equation": "Cp = A + B*t + C*t^2 + D*t^3 + E/t^2 [J/(mol*K)], t = T / 1000 K",
+        "parameters": {
+          "A": -6.38788,
+          "B": 184.4019,
+          "C": -112.9718,
+          "D": 28.49593,
+          "E": 0.31554,
+          "F": 48.17332,
+          "G": 163.1568,
+          "H": 52.46694
+        },
+        "T_min_K": 298.15,
+        "T_max_K": 1200,
+        "units": "J/(mol*K)",
+        "source": "Chase, M.W., Jr., NIST-JANAF Thermochemical Tables, Fourth Edition, J. Phys. Chem. Ref. Data, Monograph 9, 1998, 1-1951 / NIST SRD 69"
+      }
+    },
+    "C3H6O": {
+      "name": "Acetone",
+      "formula": "C3H6O",
+      "cas": "67-64-1",
+      "mw": 58.0791,
+      "mw_source": "IUPAC Standard Atomic Weights 2021 / NIST Chemistry WebBook SRD 69",
+      "phase_std_298": "liquid",
+      "critical_properties": {
+        "Tc_K": 508.2,
+        "Pc_bar": 47,
+        "source": "NIST Chemistry WebBook SRD 69",
+        "omega": 0.3071,
+        "omega_source": "Poling, Prausnitz, O'Connell (2001) / NIST Chemistry WebBook SRD 69"
+      },
+      "delta_hf_298_15_kj_mol": -217.1,
+      "delta_hf_source": "NIST Chemistry WebBook SRD 69, Pedley, Naylor, et al., 1986 / Chase, 1998 (Standard gas-phase enthalpy of formation)",
+      "antoine": {
+        "equation": "log10(P) = A - (B / (T + C))",
+        "is_condensable_ambient": true,
+        "A": 4.42448,
+        "B": 1312.253,
+        "C": -32.445,
+        "T_unit": "K",
+        "P_unit": "bar",
+        "T_min_K": 259.16,
+        "T_max_K": 507.6,
+        "note": "Evaluated at 25.0 °C (298.15 K), P_sat = 0.3080 bar = 231.0 mmHg.",
+        "source": "Ambrose, D.; Sprake, C.H.S.; Townsend, R., J. Chem. Thermodyn., 1974, 6, 693-700 / NIST Chemistry WebBook SRD 69"
+      },
+      "cp_ideal_gas": {
+        "type": "polynomial",
+        "equation": "Cp = A + B*T + C*T^2 [J/(mol*K)], T in Kelvin",
+        "parameters": {
+          "A": 6.34,
+          "B": 0.2642,
+          "C": -0.000115,
+          "D": 0
+        },
+        "T_min_K": 273.15,
+        "T_max_K": 1000,
+        "units": "J/(mol*K)",
+        "source": "Thermodynamics Research Center (TRC) / NIST Chemistry WebBook SRD 69 (At 298.15 K, Cp = 74.89 J/(mol*K))"
+      },
+      "entropy_std_298_j_mol_k": 295.3,
+      "entropy_std_source": "Chase, M.W., Jr., NIST-JANAF Thermochemical Tables, Fourth Edition, 1998 / NIST SRD 69"
+    },
+    "C3H8": {
+      "name": "Propane",
+      "formula": "C3H8",
+      "cas": "74-98-6",
+      "mw": 44.0956,
+      "mw_source": "IUPAC Standard Atomic Weights 2021 / NIST Chemistry WebBook SRD 69",
+      "phase_std_298": "gas",
+      "critical_properties": {
+        "Tc_K": 369.89,
+        "Pc_bar": 42.51,
+        "source": "NIST Chemistry WebBook SRD 69",
+        "omega": 0.1523,
+        "omega_source": "Poling, Prausnitz, O'Connell (2001) / NIST Chemistry WebBook SRD 69"
+      },
+      "delta_hf_298_15_kj_mol": -104.7,
+      "delta_hf_source": "NIST Chemistry WebBook SRD 69, Pittam and Pilcher, 1972 / Chase, 1998",
+      "antoine": {
+        "equation": "log10(P) = A - (B / (T + C))",
+        "is_condensable_ambient": true,
+        "A": 3.92828,
+        "B": 803.997,
+        "C": -26.11,
+        "T_unit": "K",
+        "P_unit": "bar",
+        "T_min_K": 230,
+        "T_max_K": 360,
+        "note": "Liquefied petroleum gas (LPG) component. Evaluated at 25.0 °C (298.15 K), P_sat = 9.53 bar (~7148 mmHg).",
+        "source": "Carruth, G.F.; Kobayashi, R., Ind. Eng. Chem. Fundam., 1973, 12, 402-404 / NIST Chemistry WebBook SRD 69"
+      },
+      "cp_ideal_gas": {
+        "type": "polynomial",
+        "equation": "Cp = A + B*T + C*T^2 + D*T^3 [J/(mol*K)], T in Kelvin",
+        "parameters": {
+          "A": -4.22,
+          "B": 0.3061,
+          "C": -0.0001586,
+          "D": 3.215e-8
+        },
+        "T_min_K": 273.15,
+        "T_max_K": 1200,
+        "units": "J/(mol*K)",
+        "source": "Thermodynamics Research Center (TRC) / NIST Chemistry WebBook SRD 69 (At 298.15 K, Cp = 73.60 J/(mol*K))"
+      },
+      "entropy_std_298_j_mol_k": 270.31,
+      "entropy_std_source": "Chase, M.W., Jr., NIST-JANAF Thermochemical Tables, Fourth Edition, 1998 / NIST SRD 69"
+    },
+    "Cl2": {
+      "name": "Chlorine",
+      "formula": "Cl2",
+      "cas": "7782-50-5",
+      "mw": 70.906,
+      "mw_source": "IUPAC Standard Atomic Weights 2021 / NIST Chemistry WebBook SRD 69",
+      "phase_std_298": "gas",
+      "critical_properties": {
+        "Tc_K": 416.9,
+        "Pc_bar": 79.91,
+        "source": "NIST Chemistry WebBook SRD 69",
+        "omega": 0.069,
+        "omega_source": "Poling, Prausnitz, O'Connell (2001) / NIST Chemistry WebBook SRD 69"
+      },
+      "delta_hf_298_15_kj_mol": 0,
+      "delta_hf_source": "CODATA Key Values for Thermodynamics / NIST Chemistry WebBook SRD 69 (Standard state reference element)",
+      "antoine": {
+        "equation": "log10(P) = A - (B / (T + C))",
+        "is_condensable_ambient": true,
+        "A": 4.06282,
+        "B": 861.34,
+        "C": -34.44,
+        "T_unit": "K",
+        "P_unit": "bar",
+        "T_min_K": 240,
+        "T_max_K": 310,
+        "note": "Evaluated at 25.0 °C (298.15 K), P_sat = 7.78 bar (~5835 mmHg).",
+        "source": "Giauque, W.F.; Powell, T.M., J. Am. Chem. Soc., 1939, 61, 1970 / NIST Chemistry WebBook SRD 69"
+      },
+      "cp_ideal_gas": {
+        "type": "shomate",
+        "equation": "Cp = A + B*t + C*t^2 + D*t^3 + E/t^2 [J/(mol*K)], t = T / 1000 K",
+        "parameters": {
+          "A": 33.0506,
+          "B": 12.2294,
+          "C": -12.0651,
+          "D": 4.38533,
+          "E": -0.159494,
+          "F": -10.8348,
+          "G": 259.029,
+          "H": 0
+        },
+        "T_min_K": 298.15,
+        "T_max_K": 1000,
+        "units": "J/(mol*K)",
+        "source": "Chase, M.W., Jr., NIST-JANAF Thermochemical Tables, Fourth Edition, J. Phys. Chem. Ref. Data, Monograph 9, 1998, 1-1951 / NIST SRD 69"
+      }
+    },
+    "HNO3": {
+      "name": "Nitric acid",
+      "formula": "HNO3",
+      "cas": "7697-37-2",
+      "mw": 63.0128,
+      "mw_source": "IUPAC Standard Atomic Weights 2021 / NIST Chemistry WebBook SRD 69",
+      "phase_std_298": "liquid",
+      "critical_properties": {
+        "Tc_K": 520,
+        "Pc_bar": 68.9,
+        "source": "NIST Chemistry WebBook SRD 69",
+        "omega": 0.34,
+        "omega_source": "DIPPR / NIST Chemistry WebBook SRD 69"
+      },
+      "delta_hf_298_15_kj_mol": -134.31,
+      "delta_hf_source": "NIST Chemistry WebBook SRD 69, Chase, 1998 (Standard gas-phase enthalpy of formation)",
+      "antoine": {
+        "equation": "log10(P) = A - (B / (T + C))",
+        "is_condensable_ambient": true,
+        "A": 4.3807,
+        "B": 1448.4,
+        "C": -43.15,
+        "T_unit": "K",
+        "P_unit": "bar",
+        "T_min_K": 273.15,
+        "T_max_K": 359.15,
+        "note": "Evaluated at 25.0 °C (298.15 K), P_sat = 0.0829 bar = 62.2 mmHg.",
+        "source": "Egan, C.J., J. Chem. Phys., 1939, 7, 183 / NIST Chemistry WebBook SRD 69"
+      },
+      "cp_ideal_gas": {
+        "type": "shomate",
+        "equation": "Cp = A + B*t + C*t^2 + D*t^3 + E/t^2 [J/(mol*K)], t = T / 1000 K",
+        "parameters": {
+          "A": 19.63229,
+          "B": 153.9599,
+          "C": -115.8378,
+          "D": 32.87955,
+          "E": -0.249114,
+          "F": -146.8818,
+          "G": 247.7049,
+          "H": -134.306
+        },
+        "T_min_K": 298.15,
+        "T_max_K": 1200,
+        "units": "J/(mol*K)",
+        "source": "Chase, M.W., Jr., NIST-JANAF Thermochemical Tables, Fourth Edition, J. Phys. Chem. Ref. Data, Monograph 9, 1998, 1-1951 / NIST SRD 69"
+      }
+    },
+    "H2SO4": {
+      "name": "Sulfuric acid",
+      "formula": "H2SO4",
+      "cas": "7664-93-9",
+      "mw": 98.0785,
+      "mw_source": "IUPAC Standard Atomic Weights 2021 / NIST Chemistry WebBook SRD 69",
+      "phase_std_298": "liquid",
+      "critical_properties": {
+        "Tc_K": 924,
+        "Pc_bar": 45.6,
+        "source": "NIST Chemistry WebBook SRD 69",
+        "omega": 0.58,
+        "omega_source": "DIPPR / NIST Chemistry WebBook SRD 69"
+      },
+      "delta_hf_298_15_kj_mol": -735.13,
+      "delta_hf_source": "NIST Chemistry WebBook SRD 69, Chase, 1998 (Standard gas-phase enthalpy of formation)",
+      "antoine": {
+        "equation": "log10(P) = A - (B / (T + C))",
+        "is_condensable_ambient": true,
+        "A": null,
+        "B": null,
+        "C": null,
+        "T_unit": "K",
+        "P_unit": "bar",
+        "T_min_K": null,
+        "T_max_K": null,
+        "note": "Pure sulfuric acid decomposes before boiling (> 300 °C) into SO3 and H2O. Ambient liquid vapor pressure is negligible (< 1e-4 mmHg at 25 °C); data missing in NIST SRD 69 for non-decomposed pure vapor Antoine fit.",
+        "source": "NIST Chemistry WebBook SRD 69"
+      },
+      "cp_ideal_gas": {
+        "type": "shomate",
+        "equation": "Cp = A + B*t + C*t^2 + D*t^3 + E/t^2 [J/(mol*K)], t = T / 1000 K",
+        "parameters": {
+          "A": 47.28924,
+          "B": 190.3314,
+          "C": -148.1299,
+          "D": 43.86631,
+          "E": -0.740016,
+          "F": -758.9525,
+          "G": 301.2961,
+          "H": -735.1288
+        },
+        "T_min_K": 298.15,
+        "T_max_K": 1200,
+        "units": "J/(mol*K)",
+        "source": "Chase, M.W., Jr., NIST-JANAF Thermochemical Tables, Fourth Edition, J. Phys. Chem. Ref. Data, Monograph 9, 1998, 1-1951 / NIST SRD 69"
+      }
+    },
+    "SO2": {
+      "name": "Sulfur dioxide",
+      "formula": "SO2",
+      "cas": "7446-09-5",
+      "mw": 64.066,
+      "mw_source": "IUPAC Standard Atomic Weights 2021 / NIST Chemistry WebBook SRD 69",
+      "phase_std_298": "gas",
+      "critical_properties": {
+        "Tc_K": 430.8,
+        "Pc_bar": 78.84,
+        "source": "NIST Chemistry WebBook SRD 69",
+        "omega": 0.2454,
+        "omega_source": "Poling, Prausnitz, O'Connell (2001) / NIST Chemistry WebBook SRD 69"
+      },
+      "delta_hf_298_15_kj_mol": -296.84,
+      "delta_hf_source": "CODATA Key Values for Thermodynamics / NIST Chemistry WebBook SRD 69, Chase, 1998",
+      "antoine": {
+        "equation": "log10(P) = A - (B / (T + C))",
+        "is_condensable_ambient": true,
+        "A": 4.40795,
+        "B": 999.9,
+        "C": -31.2,
+        "T_unit": "K",
+        "P_unit": "bar",
+        "T_min_K": 200,
+        "T_max_K": 263,
+        "note": "Evaluated around normal boiling point (263 K = -10 °C). At 25.0 °C (298.15 K), P_sat ~ 3.9 bar (~2925 mmHg).",
+        "source": "Giauque, W.F.; Stephenson, C.C., J. Am. Chem. Soc., 1938, 60, 1389 / NIST Chemistry WebBook SRD 69"
+      },
+      "cp_ideal_gas": {
+        "type": "shomate",
+        "equation": "Cp = A + B*t + C*t^2 + D*t^3 + E/t^2 [J/(mol*K)], t = T / 1000 K",
+        "parameters": {
+          "A": 21.43049,
+          "B": 74.35094,
+          "C": -57.75217,
+          "D": 16.35534,
+          "E": 0.086731,
+          "F": -305.7688,
+          "G": 254.8872,
+          "H": -296.8422
+        },
+        "T_min_K": 298.15,
+        "T_max_K": 1200,
+        "units": "J/(mol*K)",
+        "source": "Chase, M.W., Jr., NIST-JANAF Thermochemical Tables, Fourth Edition, J. Phys. Chem. Ref. Data, Monograph 9, 1998, 1-1951 / NIST SRD 69"
+      }
+    },
+    "SO3": {
+      "name": "Sulfur trioxide",
+      "formula": "SO3",
+      "cas": "7446-11-9",
+      "mw": 80.065,
+      "mw_source": "IUPAC Standard Atomic Weights 2021 / NIST Chemistry WebBook SRD 69",
+      "phase_std_298": "liquid",
+      "critical_properties": {
+        "Tc_K": 491,
+        "Pc_bar": 82.1,
+        "source": "NIST Chemistry WebBook SRD 69",
+        "omega": 0.424,
+        "omega_source": "DIPPR / NIST Chemistry WebBook SRD 69"
+      },
+      "delta_hf_298_15_kj_mol": -395.77,
+      "delta_hf_source": "NIST Chemistry WebBook SRD 69, Chase, 1998 (Standard gas-phase enthalpy of formation)",
+      "antoine": {
+        "equation": "log10(P) = A - (B / (T + C))",
+        "is_condensable_ambient": true,
+        "A": 5.8458,
+        "B": 1727.8,
+        "C": -23.15,
+        "T_unit": "K",
+        "P_unit": "bar",
+        "T_min_K": 289,
+        "T_max_K": 318,
+        "note": "Gamma-SO3 form. Evaluated at 25.0 °C (298.15 K), P_sat = 0.359 bar = 269.4 mmHg.",
+        "source": "Colburn, C.B., J. Phys. Colloid Chem., 1951, 55, 608 / NIST Chemistry WebBook SRD 69"
+      },
+      "cp_ideal_gas": {
+        "type": "shomate",
+        "equation": "Cp = A + B*t + C*t^2 + D*t^3 + E/t^2 [J/(mol*K)], t = T / 1000 K",
+        "parameters": {
+          "A": 24.02503,
+          "B": 119.4607,
+          "C": -94.38686,
+          "D": 26.96237,
+          "E": -0.117517,
+          "F": -407.8526,
+          "G": 253.5186,
+          "H": -395.7654
+        },
+        "T_min_K": 298.15,
+        "T_max_K": 1200,
+        "units": "J/(mol*K)",
+        "source": "Chase, M.W., Jr., NIST-JANAF Thermochemical Tables, Fourth Edition, J. Phys. Chem. Ref. Data, Monograph 9, 1998, 1-1951 / NIST SRD 69"
+      }
+    },
+    "NaOH": {
+      "name": "Sodium hydroxide",
+      "formula": "NaOH",
+      "cas": "1310-73-2",
+      "pubchem_cid": 14798,
+      "mw": 39.9971,
+      "mw_source": "NIST Chemistry WebBook SRD 69 (CAS 1310-73-2)",
+      "phase_std_298": "solid",
+      "melting_point_K": 591.15,
+      "melting_point_note": "318 C (SDS/Sigma-Aldrich/PubChem CID 14798); some handbooks cite 323 C (596 K).",
+      "boiling_point_K": 1661.15,
+      "boiling_point_note": "1388 C (PubChem CID 14798).",
+      "critical_properties": {
+        "Tc_K": null,
+        "Pc_bar": null,
+        "omega": null,
+        "source": "Not applicable / not reported in NIST Chemistry WebBook SRD 69 (ionic solid)."
+      },
+      "delta_hf_298_15_kj_mol": -425.9,
+      "delta_hf_phase": "solid",
+      "delta_hf_source": "NIST-JANAF compilation cited via NIST Chemistry WebBook SRD 69 (solid phase reported -425.9 to -426.8 kJ/mol depending on crystalline table; not gas phase).",
+      "antoine": {
+        "equation": "log10(P) = A - (B / (T + C))",
+        "is_condensable_ambient": false,
+        "A": null,
+        "B": null,
+        "C": null,
+        "T_unit": "K",
+        "P_unit": "bar",
+        "T_min_K": null,
+        "T_max_K": null,
+        "note": "Ionic solid at 298.15 K; ambient Antoine vapor-pressure constants not applicable / missing.",
+        "source": "NIST Chemistry WebBook SRD 69"
+      },
+      "cp_ideal_gas": {
+        "type": null,
+        "equation": null,
+        "parameters": null,
+        "T_min_K": null,
+        "T_max_K": null,
+        "units": "J/(mol*K)",
+        "note": "Ideal-gas Cp not applicable for ionic solid NaOH. Solid-phase Shomate table exists on NIST WebBook (https://webbook.nist.gov/cgi/cbook.cgi?ID=C1310732); coefficients not copied until verified verbatim.",
+        "source": "NIST Chemistry WebBook SRD 69"
+      },
+      "provenance_note": "Added for Micas Organics 3,3-DCB process reference (2026-12-30). Missing fields deliberately left null."
+    },
+    "ONCB": {
+      "name": "1-Chloro-2-nitrobenzene (o-Nitrochlorobenzene)",
+      "formula": "C6H4ClNO2",
+      "cas": "88-73-3",
+      "pubchem_cid": 6945,
+      "mw": 157.554,
+      "mw_source": "NIST Chemistry WebBook SRD 69 (CAS 88-73-3, Benzene, 1-chloro-2-nitro-)",
+      "phase_std_298": "solid",
+      "melting_point_K": 305.65,
+      "melting_point_note": "32-33 C (midpoint 32.5 C; PubChem CID 6945 / Fisher / INCHEM report 31-34 C range).",
+      "boiling_point_K": 518.65,
+      "boiling_point_note": "245.5-246 C normal bp; NIST WebBook also lists 392.2 K at 0.01 bar.",
+      "critical_properties": {
+        "Tc_K": null,
+        "Pc_bar": null,
+        "omega": null,
+        "source": "Experimental critical constants not present in primary NIST Chemistry WebBook SRD 69. Estimated Pc (~44.27 bar, Joback) deliberately omitted."
+      },
+      "delta_hf_298_15_kj_mol": -32.9,
+      "delta_hf_phase": "solid",
+      "delta_hf_source": "Combustion calorimetry compilation (solid phase, Chemeo / ResearchGate citing literature). Verify primary NIST SRD 69 table before rigorous energy balances.",
+      "antoine": {
+        "equation": "log10(P) = A - (B / (T + C))",
+        "is_condensable_ambient": false,
+        "A": null,
+        "B": null,
+        "C": null,
+        "T_unit": "K",
+        "P_unit": "bar",
+        "T_min_K": null,
+        "T_max_K": null,
+        "note": "Antoine constants not retrieved verbatim from NIST WebBook SRD 69; left null.",
+        "source": "NIST Chemistry WebBook SRD 69"
+      },
+      "cp_ideal_gas": {
+        "type": null,
+        "equation": null,
+        "parameters": null,
+        "T_min_K": null,
+        "T_max_K": null,
+        "units": "J/(mol*K)",
+        "note": "Heat capacity coefficients not retrieved verbatim from NIST/PubChem; left null.",
+        "source": "NIST Chemistry WebBook SRD 69"
+      },
+      "provenance_note": "Added for Micas Organics 3,3-DCB process reference (2026-12-30). Missing fields deliberately left null."
+    },
+    "3,3-DCB": {
+      "name": "3,3'-Dichlorobenzidine",
+      "formula": "C12H10Cl2N2",
+      "cas": "91-94-1",
+      "pubchem_cid": 7070,
+      "mw": 253.13,
+      "mw_source": "PubChem CID 7070 (CAS 91-94-1)",
+      "phase_std_298": "solid",
+      "melting_point_K": 405.65,
+      "melting_point_note": "132-133 C (midpoint 132.5 C; PubChem CID 7070).",
+      "boiling_point_K": 675.15,
+      "boiling_point_note": "~402 C (PubChem CID 7070).",
+      "critical_properties": {
+        "Tc_K": null,
+        "Pc_bar": null,
+        "omega": null,
+        "source": "Not reported in NIST Chemistry WebBook SRD 69 or PubChem CID 7070; left null."
+      },
+      "delta_hf_298_15_kj_mol": null,
+      "delta_hf_source": "Not found in NIST Chemistry WebBook SRD 69 or PubChem CID 7070; deliberately left null.",
+      "antoine": {
+        "equation": "log10(P) = A - (B / (T + C))",
+        "is_condensable_ambient": false,
+        "A": null,
+        "B": null,
+        "C": null,
+        "T_unit": "K",
+        "P_unit": "bar",
+        "T_min_K": null,
+        "T_max_K": null,
+        "note": "Solid at 298.15 K; Antoine vapor-pressure constants not available in NIST/PubChem.",
+        "source": "PubChem CID 7070"
+      },
+      "cp_ideal_gas": {
+        "type": null,
+        "equation": null,
+        "parameters": null,
+        "T_min_K": null,
+        "T_max_K": null,
+        "units": "J/(mol*K)",
+        "note": "Heat capacity data not found in NIST/PubChem; deliberately left null.",
+        "source": "PubChem CID 7070"
+      },
+      "provenance_note": "Added for Micas Organics 3,3-DCB process reference (2026-12-30). Missing fields deliberately left null."
+    }
+  }
+}

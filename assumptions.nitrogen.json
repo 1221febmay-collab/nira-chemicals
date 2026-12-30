@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0",
+  "route_id": "n-psa",
+  "route_name": "Pressure-swing adsorption (PSA)",
+  "chemical": "Nitrogen",
+  "chemical_formula": "N2",
+  "model_tier": "Stage 2A",
+  "solver_signature": "assumed_N2_split",
+  "source_code": {
+    "engine_file": "calc-engine.js",
+    "thermo_database": "thermo/components.json",
+    "thermo_engine": "thermo/ideal.js",
+    "ui_wrapper": "index.html",
+    "test_suite": "calc-engine.test.js",
+    "benchmark_lock": "benchmarks.lock.json"
+  },
+  "thermodynamic_framework": {
+    "equation_of_state": "Ideal Gas",
+    "heat_capacity_ratio_gamma": 1.40,
+    "gas_constant_R_kJ_kmol_K": 8.31446,
+    "cp_molar_kJ_kmol_K": 29.10061,
+    "atmospheric_pressure_bar_a": 1.013,
+    "cooling_water_cp_kJ_kg_K": 4.184
+  },
+  "feed_air_specification": {
+    "standard_basis": "ISO 2533 / IUPAC Dry Atmospheric Air",
+    "composition_mole_fractions": {
+      "N2": 0.78084,
+      "O2": 0.20946,
+      "Ar": 0.00970
+    },
+    "species_molecular_weights_kg_kmol": {
+      "N2": 28.0134,
+      "O2": 31.9980,
+      "Ar": 39.9480
+    },
+    "mean_air_molecular_weight_kg_kmol": 28.9644,
+    "default_feed_temperature_C": 25.0,
+    "default_feed_mass_flow_kg_h": 220.0
+  },
+  "stage_parameters_and_defaults": {
+    "intake_filter_F101": {
+      "tag": "F-101",
+      "name": "Air intake filter",
+      "default_dp_bar": 0.03,
+      "min_dp_bar": 0.00,
+      "max_dp_bar": 0.50,
+      "suction_pressure_calc": "P_atm - dp_filter"
+    },
+    "air_compressor_K101": {
+      "tag": "K-101",
+      "name": "Air compressor",
+      "default_discharge_pressure_bar_a": 8.00,
+      "ui_default_pressure_bar_a": 7.00,
+      "isentropic_efficiency_pct": 75.0,
+      "mechanical_efficiency_pct": 95.0,
+      "default_staging": 1,
+      "temperature_discharge_limit_C": 180.0,
+      "governing_equations": {
+        "pressure_ratio": "r_p = P_disch / P_suction",
+        "t_isentropic_K": "T_in_K * (r_p)^((gamma - 1)/gamma)",
+        "t_discharge_K": "T_in_K + (T_isen_K - T_in_K) / eta_isen",
+        "work_gas_kW": "n_dot_kmol_h * cp_molar * (T_disch_K - T_in_K) / 3600",
+        "work_shaft_kW": "work_gas_kW / eta_mech",
+        "work_isothermal_ref_kW": "n_dot_kmol_h * R * T_in_K * ln(r_p) / (3600 * 0.72)"
+      }
+    },
+    "aftercooler_dryer_D101": {
+      "tag": "D-101",
+      "name": "Air dryer / filters",
+      "default_dp_bar": 0.15,
+      "target_exit_temperature_C": 35.0,
+      "cooling_water_inlet_temp_rise_delta_T_C": 10.0,
+      "cooling_water_cp_kJ_kg_K": 4.184,
+      "governing_equations": {
+        "duty_kW": "n_dot_kmol_h * cp_molar * max(0, T_disch_K - T_cooled_K) / 3600",
+        "cw_flow_kg_h": "duty_kW * 3600 / (cw_cp * delta_T_CW)",
+        "p_out_bar_a": "P_disch - dp_cooler"
+      }
+    },
+    "psa_adsorber_section_PSA_AB": {
+      "tag_A": "PSA-A",
+      "tag_B": "PSA-B",
+      "name_A": "CMS bed A",
+      "name_B": "CMS bed B",
+      "default_dp_bar": 0.35,
+      "nominal_recovery_fraction": 0.65,
+      "nominal_purity_mole_fraction_N2": 0.995,
+      "separation_model": "Steady-state component recovery split (unmodeled bed PDE)",
+      "bed_cycling_behavior": "Visual demo toggle (S.t % 2 === 0); text tagged [DEMO]",
+      "bed_thermodynamics": "Isothermal with feed air (35.0 °C); Delta H_ads unmodeled",
+      "governing_equations": {
+        "n2_product_kmol_h": "n_feed_N2_kmol_h * recovery_fraction",
+        "product_total_kmol_h": "n2_product_kmol_h / purity",
+        "product_argon_ratio": "Preserves feed O2/Ar ratio in unadsorbed gas",
+        "offgas_waste_kmol_h": "n_feed_kmol_h - product_total_kmol_h",
+        "p_out_bar_a": "P_in - dp_sep"
+      }
+    },
+    "buffer_tank_TK201": {
+      "tag": "TK-201",
+      "name": "N₂ buffer tank",
+      "level_behavior": "NOT MODELED in steady state (dM/dt = 0); displays NO LVL",
+      "accumulation_dynamics": "Unmodeled"
+    },
+    "product_delivery_valve_FCV201": {
+      "tag": "FCV-201",
+      "name": "N₂ product flow control",
+      "default_dp_bar": 0.25,
+      "default_opening_pct": 100.0,
+      "throttling_model": "Linear throughput delivery scaling factor alpha = Valve% / 100",
+      "excess_diverted_to": "VENT-101 offgas (ensures 100% mass conservation closure)",
+      "choked_flow_Cv_hydraulics": "Unmodeled",
+      "p_product_bar_a": "P_in - (Valve% > 0 ? dp_valve : 0)"
+    }
+  },
+  "honesty_disclaimers": {
+    "model_scope": "Ideal-gas constant-Cp thermo & steady component split. Transient PSA bed breakthrough PDEs & valve Cv gas hydraulics not modeled.",
+    "bed_thermo": "Bed temperature assumed isothermal with aftercooler exit (35 °C); adsorption heat release ΔH_ads not modeled.",
+    "buffer_tank": "Steady-state buffer: accumulation dM/dt = 0; transient pressure dampening not modeled.",
+    "demo_fault": "Manual training trip via ⚡ Test Fault (Demo) (NOT a solver error). Simulation paused until cleared.",
+    "catalog_confidence": "Stage 2A verified solver (component MEB + isentropic compression + cooler duty + stage ΔP)"
+  },
+  "conservation_tolerances": {
+    "mass_closure_kg_h_max_residual": 1.0e-6,
+    "molar_closure_kmol_h_max_residual": 1.0e-6,
+    "first_law_energy_closure_kW_max_residual": 1.0e-6
+  }
+}

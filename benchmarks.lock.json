@@ -1,0 +1,204 @@
+{
+  "schemaVersion": "1.0.0",
+  "name": "Nira Chemicals V10 — Authoritative Simulation Benchmarks & Tier 3 Anchors",
+  "generated": "2026-10-15T23:55:00.000Z",
+  "owner": "Bhavesh Singh",
+  "description": "Frozen reference benchmarks and UI default assertions preventing silent thermodynamic, stoichiometric, or separation drift across Stage 2A (Nitrogen), Stage 2B-1 (Ammonia), and Stage 2B-2 (Methanol).",
+  "benchmarks": {
+    "methanol_m_gas_case_a": {
+      "route": "m-gas",
+      "modelType": "EQUILIBRIUM LIMIT — KINETICS NOT MODELED",
+      "description": "Conventional Reformed Syngas (m-gas) Synthesis Loop: Chemical Reaction Equilibrium Limit (Peng-Robinson EOS), Purge = 5%, Recycle ON, 250 kg/h feed, 50 bar, 500 K (226.85 °C)",
+      "source": "methanol-engine.js validateMethanolBenchmark().caseA & thermo/equilibrium.js Phase 2b-6",
+      "conditions": {
+        "freshFeedKgH": 250.0,
+        "freshComposition": {
+          "CO": 0.22,
+          "CO2": 0.08,
+          "H2": 0.68,
+          "CH3OH": 0.0,
+          "H2O": 0.0,
+          "Inert": 0.02
+        },
+        "recycleEnabled": true,
+        "purgeFraction": 0.05,
+        "sepMeohRecovery": 0.96,
+        "sepWaterRecovery": 0.98,
+        "distMeohRecovery": 0.995,
+        "pLoopBar": 50.0,
+        "tReactorInC": 200.0,
+        "tReactorOutC": 226.85
+      },
+      "expected": {
+        "prodMass": 189.990334,
+        "wastewaterMass": 24.441876,
+        "purgeMass": 35.567789,
+        "recycleMass": 675.787998,
+        "massClosureKgH": 0.0
+      },
+      "tolerances": {
+        "prodMass": 0.0001,
+        "wastewaterMass": 0.0001,
+        "purgeMass": 0.0001,
+        "recycleMass": 0.001,
+        "massClosureKgH": 0.000001
+      }
+    },
+    "methanol_m_e_case_b": {
+      "route": "m-e",
+      "modelType": "SIMPLIFIED STEADY-STATE — PRESCRIBED CONVERSION",
+      "description": "e-Methanol CO2 Hydrogenation (m-e): Single-Pass, X_sp = 30%, Recycle OFF, 250 kg/h feed",
+      "source": "methanol-engine.js validateMethanolBenchmark().caseB & methanol-engine.test.js",
+      "conditions": {
+        "freshFeedKgH": 250.0,
+        "freshComposition": {
+          "CO": 0.0,
+          "CO2": 0.2475,
+          "H2": 0.7425,
+          "CH3OH": 0.0,
+          "H2O": 0.0,
+          "Inert": 0.01
+        },
+        "singlePassConversion": 0.30,
+        "recycleEnabled": false,
+        "purgeFraction": 1.0,
+        "sepMeohRecovery": 0.96,
+        "sepWaterRecovery": 0.98,
+        "distMeohRecovery": 0.995
+      },
+      "expected": {
+        "prodMass": 44.843508,
+        "wastewaterMass": 26.092362,
+        "purgeMass": 179.064130,
+        "recycleMass": 0.0,
+        "massClosureKgH": 0.0
+      },
+      "tolerances": {
+        "prodMass": 0.0001,
+        "wastewaterMass": 0.0001,
+        "purgeMass": 0.0001,
+        "recycleMass": 0.0001,
+        "massClosureKgH": 0.000001
+      }
+    },
+    "nitrogen_benchmark_a": {
+      "route": "n-psa",
+      "modelType": "STAGE 2A COMPONENT MASS & ISENTROPIC ENERGY BALANCE",
+      "description": "Nitrogen PSA Benchmark A: 1-Stage Adiabatic Compression (K-101), 8 bar(a), 220 kg/h air feed",
+      "source": "calc-engine.js validateNitrogenBenchmark().ref & calc-engine.test.js",
+      "conditions": {
+        "feedMassOverride": 220.0,
+        "purity": 99.5,
+        "recovery": 0.65,
+        "pressure": 8.0,
+        "compStages": 1,
+        "isenEff": 75.0,
+        "mechEff": 95.0,
+        "feedTemp": 25.0,
+        "dpFilter": 0.03,
+        "dpCooler": 0.15,
+        "dpSep": 0.35,
+        "dpValve": 0.25
+      },
+      "expected": {
+        "feedKmol": 7.595694,
+        "prodMass": 108.6224,
+        "wasteMass": 111.3776,
+        "tDischC": 351.114,
+        "workShaftKw": 21.0772,
+        "coolerDutyKw": 19.4093,
+        "cwFlowKgH": 1670.02
+      },
+      "tolerances": {
+        "feedKmol": 0.0001,
+        "prodMass": 0.02,
+        "wasteMass": 0.02,
+        "tDischC": 0.05,
+        "workShaftKw": 0.02,
+        "coolerDutyKw": 0.02,
+        "cwFlowKgH": 0.1
+      }
+    },
+    "nitrogen_audit_check_b": {
+      "route": "n-psa",
+      "modelType": "STAGE 2A COMPONENT MASS & ISENTROPIC ENERGY BALANCE",
+      "description": "Nitrogen Audit Check B: 2-Stage Intercooled Compression (K-101), 8 bar(a), dpFilter = 0.05 bar",
+      "source": "calc-engine.js validateNitrogenBenchmark().refAudit2 & calc-engine.test.js",
+      "conditions": {
+        "feedMassOverride": 220.0,
+        "purity": 99.5,
+        "recovery": 0.65,
+        "pressure": 8.0,
+        "compStages": 2,
+        "isenEff": 75.0,
+        "mechEff": 95.0,
+        "feedTemp": 25.0,
+        "dpFilter": 0.05,
+        "dpCooler": 0.15,
+        "dpSep": 0.35,
+        "dpValve": 0.25
+      },
+      "expected": {
+        "tDischC": 180.105,
+        "workShaftKw": 18.452,
+        "prodMass": 108.6224,
+        "coolerDutyKw": 16.9157
+      },
+      "tolerances": {
+        "tDischC": 0.05,
+        "workShaftKw": 0.02,
+        "prodMass": 0.02,
+        "coolerDutyKw": 0.05
+      }
+    },
+    "ammonia_haber_bosch_loop": {
+      "route": "a-gas",
+      "modelType": "SIMPLIFIED STEADY-STATE ENGINEERING MODEL (PRESCRIBED CONVERSION)",
+      "description": "Ammonia Haber-Bosch Synthesis Loop: 220 kg/h feed, X_sp = 22%, Purge = 5%, Recycle ON",
+      "source": "reaction-engine.js validateHaberBoschBenchmark().loopCase & reaction-engine.test.js",
+      "conditions": {
+        "freshFeedKgH": 220.0,
+        "freshComposition": {
+          "N2": 0.2475,
+          "H2": 0.7425,
+          "NH3": 0.0,
+          "Ar": 0.01
+        },
+        "singlePassConversion": 0.22,
+        "recycleEnabled": true,
+        "purgeFraction": 0.05,
+        "sepNh3Recovery": 0.97,
+        "pLoopBar": 150.0,
+        "tReactorInC": 400.0,
+        "tReactorOutC": 450.0
+      },
+      "expected": {
+        "prodMass": 178.142370,
+        "purgeMass": 41.857630,
+        "recycleMass": 795.294979,
+        "massClosureKgH": 0.0
+      },
+      "tolerances": {
+        "prodMass": 0.0001,
+        "purgeMass": 0.0001,
+        "recycleMass": 0.001,
+        "massClosureKgH": 0.000001
+      }
+    }
+  },
+  "uiDefaults": {
+    "description": "Strict assertions against index.html state initializers and form inputs to prevent UI-engine parameter drift",
+    "source": "index.html initial state (lines 5030-5035) & controls",
+    "expected": {
+      "S_meohDistRecovery": 0.995,
+      "S_meohSinglePassConv": 0.25,
+      "S_meohSepRecovery": 0.96,
+      "S_meohPurgeFrac": 0.05,
+      "S_nh3SinglePassConv": 0.22,
+      "S_nh3SepRecovery": 0.97,
+      "S_nh3PurgeFrac": 0.05,
+      "wfMeohDistRec_value": 99.5,
+      "eqMeohDistRec_fallback": 0.995
+    }
+  }
+}

@@ -1,0 +1,44 @@
+# NIRA Chemicals V10 — Git Ignore
+
+# Edge Browser runtime profile (~1.1 GB runtime cache and local storage)
+profile/
+
+# Environment and secrets
+.env
+.env.*
+*.pem
+*.key
+*secret*
+*credential*
+id_rsa*
+
+# Databases and SQLite journals
+*.db
+*.db-journal
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# OS and Editor metadata
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+.serena/
+backups/
+dashboard_*.png
+
+# Logs and runtime artifacts
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+node_modules/
+
+# Local AI / editor scratch folders
+.agents/
+.cline/
+.specify/
