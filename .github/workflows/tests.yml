@@ -1,0 +1,12 @@
+name: Tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --test calc-engine.test.js reaction-engine.test.js methanol-engine.test.js acetic-engine.test.js micas-engine.test.js
+      - run: node label-as-test.test.js
