@@ -3,33 +3,36 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0b1117">
+  <meta name="theme-color" content="#030405">
   <title>Nira Chemicals V10 — Offline Chemical Process Simulation Workbench</title>
-  <meta name="description" content="An offline chemical-process simulation workbench for learning and preliminary mass-and-energy balances. Single HTML file, zero server, honest model labels, and verified engineering tests.">
+  <meta name="description" content="An offline chemical-process simulation workbench for learning and preliminary mass-and-energy balances. Single HTML file, live browser demo, honest model labels, and verified engineering tests.">
   <style>
     :root{
-      --bg:#0b1117;
-      --bg-alt:#0f1720;
-      --surface:#15202c;
-      --elevated:#1c2938;
-      --border:#223140;
-      --border-strong:#32475c;
-      --text:#edf3f8;
-      --sub:#a9bac9;
-      --muted:#7d92a5;
+      --bg:#030405;
+      --bg-alt:#07090c;
+      --surface:#0c1015;
+      --elevated:#131922;
+      --border:#1b222c;
+      --border-strong:#2b3544;
+      --text:#f2f5f8;
+      --sub:#9ba8b8;
+      --muted:#6d7b8c;
       --accent:#2dd4bf;
-      --accent-solid:#0f766e;
-      --accent-hover:#148f85;
-      --accent-soft:rgba(45,212,191,.12);
+      --accent-solid:#0d9488;
+      --accent-hover:#14b8a6;
+      --accent-soft:rgba(45,212,191,.10);
       --ok-fg:#6ee7b7;
-      --ok-bg:rgba(16,185,129,.13);
-      --ok-border:rgba(52,211,153,.4);
+      --ok-bg:rgba(16,185,129,.12);
+      --ok-border:rgba(52,211,153,.35);
       --warn-fg:#fcd34d;
-      --warn-bg:rgba(245,158,11,.12);
-      --warn-border:rgba(251,191,36,.38);
+      --warn-bg:rgba(245,158,11,.10);
+      --warn-border:rgba(251,191,36,.35);
       --info-fg:#7dd3fc;
-      --info-bg:rgba(14,165,233,.12);
-      --info-border:rgba(56,189,248,.38);
+      --info-bg:rgba(14,165,233,.10);
+      --info-border:rgba(56,189,248,.35);
+      --err-fg:#fda4af;
+      --err-bg:rgba(244,63,94,.12);
+      --err-border:rgba(251,113,133,.38);
       --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
       --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
       --max:1160px;
@@ -38,9 +41,7 @@
     html{scroll-behavior:smooth}
     body{
       margin:0;
-      background:
-        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(45,212,191,.14), transparent 60%),
-        var(--bg);
+      background:var(--bg);
       color:var(--text);
       font:15px/1.6 var(--sans);
       -webkit-font-smoothing:antialiased;
@@ -48,14 +49,14 @@
     a{color:var(--accent);text-decoration:none}
     a:hover{text-decoration:underline}
     img{max-width:100%;display:block}
-    code{font-family:var(--mono);font-size:.9em;background:rgba(255,255,255,.06);padding:2px 6px;border-radius:4px;color:#dff8f4}
+    code{font-family:var(--mono);font-size:.88em;background:rgba(255,255,255,.06);padding:2px 6px;border-radius:4px;color:#dff8f4}
     .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
 
-    /* Nav */
+    /* Sticky Nav */
     header.nav{
-      position:sticky;top:0;z-index:50;
-      background:rgba(11,17,23,.86);
-      backdrop-filter:blur(10px);
+      position:sticky;top:0;z-index:60;
+      background:rgba(3,4,5,.86);
+      backdrop-filter:blur(12px);
       border-bottom:1px solid var(--border);
     }
     .nav-inner{
@@ -65,12 +66,12 @@
     .brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:700;letter-spacing:.02em;text-decoration:none}
     .brand:hover{text-decoration:none}
     .logo{
-      width:32px;height:32px;border-radius:6px;
-      background:var(--accent-solid);border:1px solid var(--accent);
-      display:grid;place-items:center;font-weight:900;font-size:13px;color:#fff;
+      width:30px;height:30px;border-radius:6px;
+      background:#091315;border:1px solid var(--accent);
+      display:grid;place-items:center;font-weight:900;font-size:12px;color:var(--accent);
     }
     .brand small{display:block;font-size:10px;font-weight:600;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;line-height:1}
-    .nav-links{display:flex;align-items:center;gap:18px;font-size:13.5px}
+    .nav-links{display:flex;align-items:center;gap:20px;font-size:13.5px}
     .nav-links a{color:var(--sub);font-weight:500}
     .nav-links a:hover{color:#fff;text-decoration:none}
     .btn{
@@ -80,71 +81,137 @@
       cursor:pointer;transition:background .14s ease,border-color .14s ease,transform .14s ease;
       text-decoration:none;white-space:nowrap;
     }
-    .btn:hover{background:#253649;border-color:#456079;text-decoration:none;transform:translateY(-1px)}
-    .btn.primary{background:var(--accent-solid);border-color:var(--accent);color:#fff}
-    .btn.primary:hover{background:var(--accent-hover);border-color:#5eead4}
-    .btn.sm{padding:7px 13px;font-size:13px}
+    .btn:hover{background:#1c2532;border-color:#3b495d;text-decoration:none;transform:translateY(-1px)}
+    .btn.primary{background:var(--accent);border-color:var(--accent);color:#04100f;font-weight:700}
+    .btn.primary:hover{background:#5eead4;border-color:#5eead4;color:#04100f}
+    .btn.sm{padding:7px 14px;font-size:13px}
 
-    /* Hero */
-    .hero{padding:76px 0 48px;text-align:center}
+    /* Hero with 3D Molecule Canvas */
+    .hero{
+      position:relative;
+      overflow:hidden;
+      padding:78px 0 64px;
+      border-bottom:1px solid var(--border);
+      background:radial-gradient(ellipse 60% 55% at 72% 45%, rgba(45,212,191,.10), transparent 70%);
+    }
+    .hero-grid{
+      position:relative;z-index:2;
+      display:grid;grid-template-columns:1.1fr 0.9fr;gap:32px;align-items:center;
+    }
     .eyebrow{
       display:inline-flex;align-items:center;gap:8px;
       padding:5px 12px;border-radius:999px;
-      background:var(--accent-soft);border:1px solid rgba(45,212,191,.35);
-      color:var(--accent);font:600 11.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;
-      margin-bottom:20px;
+      background:var(--surface);border:1px solid var(--border-strong);
+      color:var(--accent);font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+      margin-bottom:18px;
     }
+    .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
     .hero h1{
-      margin:0 auto 16px;
-      font-size:clamp(36px,6vw,64px);
+      margin:0 0 16px;
+      font-size:clamp(36px,5.4vw,60px);
       line-height:1.06;
       font-weight:800;
-      letter-spacing:-.025em;
-      max-width:16ch;
+      letter-spacing:-.03em;
       color:#fff;
     }
     .hero h1 span{color:var(--accent)}
     .hero p.lead{
-      margin:0 auto 28px;
-      max-width:660px;
-      font-size:clamp(16px,2.1vw,19px);
+      margin:0 0 26px;
+      max-width:540px;
+      font-size:16.5px;
       color:var(--sub);
-      line-height:1.55;
+      line-height:1.6;
     }
-    .hero-cta{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:28px}
-    .badges{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+    .hero-cta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+    .badges{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
     .badge{
       display:inline-flex;align-items:center;gap:6px;
-      padding:5px 10px;border-radius:5px;font:600 11.5px/1 var(--mono);
+      padding:5px 10px;border-radius:5px;font:600 11px/1 var(--mono);
       background:var(--surface);border:1px solid var(--border);color:var(--sub);
     }
     .badge.ok{color:var(--ok-fg);background:var(--ok-bg);border-color:var(--ok-border)}
     .badge.info{color:var(--info-fg);background:var(--info-bg);border-color:var(--info-border)}
     .badge.warn{color:var(--warn-fg);background:var(--warn-bg);border-color:var(--warn-border)}
 
+    .hero-visual{
+      position:relative;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      min-height:360px;
+      background:radial-gradient(circle at 50% 50%, rgba(45,212,191,.07), transparent 68%);
+      border:1px solid var(--border);
+      border-radius:14px;
+      overflow:hidden;
+    }
+    #molCanvas{width:100%;height:360px;display:block;cursor:grab}
+    #molCanvas:active{cursor:grabbing}
+    .mol-caption{
+      position:absolute;bottom:12px;left:14px;right:14px;
+      display:flex;align-items:center;justify-content:space-between;gap:8px;
+      font:500 10.5px/1 var(--mono);color:var(--muted);letter-spacing:.04em;
+      pointer-events:none;
+    }
+
+    /* Sections */
+    section.sec{padding:68px 0;border-bottom:1px solid var(--border)}
+    section.sec.alt{background:var(--bg-alt)}
+    .sec-head{text-align:center;max-width:680px;margin:0 auto 40px}
+    .sec-kicker{font:700 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+    .sec-head h2{margin:0 0 10px;font-size:clamp(26px,3.6vw,36px);line-height:1.18;letter-spacing:-.02em;color:#fff}
+    .sec-head p{margin:0;color:var(--sub);font-size:15px}
+
+    /* Live Interactive Mini-Simulator */
+    .sim-box{
+      background:var(--surface);border:1px solid var(--border-strong);border-radius:14px;
+      padding:26px;box-shadow:0 20px 50px rgba(0,0,0,.5);
+    }
+    .sim-top{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid var(--border);
+    }
+    .sim-top strong{font-size:16px;color:#fff}
+    .sim-presets{display:flex;gap:6px;flex-wrap:wrap}
+    .sim-preset{
+      padding:5px 10px;border-radius:5px;font:600 11px/1 var(--mono);
+      background:var(--elevated);border:1px solid var(--border-strong);color:var(--sub);cursor:pointer;
+    }
+    .sim-preset:hover{border-color:var(--accent);color:#fff}
+    .sim-inputs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+    .sim-field label{display:block;font:600 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:6px}
+    .sim-field input{
+      width:100%;padding:10px 12px;border-radius:6px;
+      background:#05070a;border:1px solid var(--border-strong);color:#fff;
+      font:600 15px/1.2 var(--mono);font-variant-numeric:tabular-nums;
+    }
+    .sim-field input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px rgba(45,212,191,.18)}
+    .sim-outputs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .sim-kpi{
+      background:#070a0e;border:1px solid var(--border);border-left:3px solid var(--accent);
+      border-radius:7px;padding:12px 14px;
+    }
+    .sim-kpi small{display:block;font:700 10px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:5px}
+    .sim-kpi b{display:block;font:700 19px/1.2 var(--mono);color:#fff;font-variant-numeric:tabular-nums}
+    .sim-kpi span{display:block;font-size:11px;color:var(--sub);margin-top:3px}
+    .sim-err{
+      margin-top:12px;padding:10px 12px;border-radius:6px;
+      background:var(--err-bg);border:1px solid var(--err-border);color:var(--err-fg);
+      font-size:13px;
+    }
+    .sim-note{margin-top:14px;font-size:12px;color:var(--muted);line-height:1.5}
+
     /* Demo frame */
-    .demo-section{padding:16px 0 64px}
     .frame{
       background:var(--surface);border:1px solid var(--border-strong);border-radius:12px;
-      overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55);
+      overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.6);
     }
     .frame-bar{
       display:flex;align-items:center;gap:8px;
-      padding:10px 14px;background:#101923;border-bottom:1px solid var(--border);
+      padding:10px 14px;background:#0a0e13;border-bottom:1px solid var(--border);
       font:500 12px/1 var(--mono);color:var(--muted);
     }
-    .dot{width:10px;height:10px;border-radius:50%;background:#334155}
+    .dot{width:10px;height:10px;border-radius:50%;background:#2b3544}
     .dot.r{background:#f43f5e}.dot.y{background:#f59e0b}.dot.g{background:#10b981}
     .frame-title{margin-left:8px}
-    .frame img{width:100%;height:auto;background:#081018}
-
-    /* Sections */
-    section.sec{padding:68px 0;border-top:1px solid var(--border)}
-    section.sec.alt{background:var(--bg-alt)}
-    .sec-head{text-align:center;max-width:680px;margin:0 auto 42px}
-    .sec-kicker{font:700 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
-    .sec-head h2{margin:0 0 10px;font-size:clamp(26px,3.6vw,36px);line-height:1.18;letter-spacing:-.015em;color:#fff}
-    .sec-head p{margin:0;color:var(--sub);font-size:15.5px}
+    .frame img{width:100%;height:auto;background:#030405}
 
     /* Screenshots */
     .shot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
@@ -153,12 +220,12 @@
       overflow:hidden;cursor:zoom-in;transition:border-color .15s ease,transform .15s ease;
     }
     .shot:hover{border-color:var(--accent);transform:translateY(-2px)}
-    .shot img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#081018}
+    .shot img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#030405}
     .shot figcaption{padding:12px 14px;border-top:1px solid var(--border);font-size:13px;color:var(--sub)}
     .shot figcaption strong{color:#fff;display:block;font-size:14px;margin-bottom:2px}
 
     /* Features */
-    .feat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .feat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
     .card{
       background:var(--surface);border:1px solid var(--border);border-radius:10px;
       padding:22px;transition:border-color .15s ease;
@@ -166,8 +233,8 @@
     .card:hover{border-color:var(--border-strong)}
     .card-icon{
       width:36px;height:36px;border-radius:7px;
-      background:var(--accent-soft);border:1px solid rgba(45,212,191,.35);
-      display:grid;place-items:center;color:var(--accent);font:700 13px var(--mono);
+      background:#091315;border:1px solid rgba(45,212,191,.35);
+      display:grid;place-items:center;color:var(--accent);font:700 12px var(--mono);
       margin-bottom:14px;
     }
     .card h3{margin:0 0 8px;font-size:16px;color:#fff}
@@ -183,7 +250,7 @@
     .plant-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
     .plant h3{margin:0;font-size:16px;color:#fff}
     .plant p{margin:0;font-size:13.5px;color:var(--sub)}
-    .plant .metric{font:600 12px/1.4 var(--mono);color:var(--text);margin-top:auto;padding-top:6px;border-top:1px solid rgba(34,49,64,.8)}
+    .plant .metric{font:600 12px/1.4 var(--mono);color:var(--text);margin-top:auto;padding-top:8px;border-top:1px solid var(--border)}
 
     /* Tutorial */
     .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;list-style:none;margin:0;padding:0}
@@ -192,51 +259,51 @@
       padding:18px;display:flex;flex-direction:column;gap:8px;
     }
     .step-num{
-      width:30px;height:30px;border-radius:50%;
-      background:var(--accent-solid);border:1px solid var(--accent);
-      display:grid;place-items:center;font:700 13px var(--mono);color:#fff;
+      width:28px;height:28px;border-radius:50%;
+      background:#091315;border:1px solid var(--accent);
+      display:grid;place-items:center;font:700 12px var(--mono);color:var(--accent);
     }
-    .step h3{margin:0;font-size:15px;color:#fff}
+    .step h3{margin:0;font-size:14.5px;color:#fff}
     .step p{margin:0;font-size:13px;color:var(--sub);line-height:1.5}
 
     /* Download CTA */
     .cta-box{
-      background:linear-gradient(135deg,#132330,#101923);
-      border:1px solid var(--border-strong);border-radius:14px;
-      padding:40px 32px;text-align:center;
-      box-shadow:0 18px 46px rgba(0,0,0,.45);
+      background:var(--surface);border:1px solid var(--border-strong);border-radius:14px;
+      padding:42px 32px;text-align:center;box-shadow:0 18px 46px rgba(0,0,0,.5);
     }
     .cta-box h2{margin:0 0 10px;font-size:clamp(24px,3.2vw,32px);color:#fff}
-    .cta-box p{margin:0 auto 24px;max-width:580px;color:var(--sub)}
+    .cta-box p{margin:0 auto 22px;max-width:560px;color:var(--sub)}
     .cmd{
       display:inline-block;margin:0 auto 24px;padding:12px 18px;
-      background:#091017;border:1px solid var(--border);border-radius:7px;
-      font:13px/1.5 var(--mono);color:#b8f3d8;text-align:left;max-width:100%;overflow-x:auto;
+      background:#030405;border:1px solid var(--border);border-radius:7px;
+      font:13px/1.6 var(--mono);color:#6ee7b7;text-align:left;max-width:100%;overflow-x:auto;
     }
 
-    /* Footer */
-    footer{border-top:1px solid var(--border);padding:28px 0 40px;color:var(--muted);font-size:12.5px}
+    footer{padding:28px 0 40px;color:var(--muted);font-size:12.5px}
     .foot-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 
     /* Lightbox */
     .lightbox{
-      position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;
-      padding:24px;background:rgba(5,10,16,.88);backdrop-filter:blur(4px);cursor:zoom-out;
+      position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;
+      padding:24px;background:rgba(0,0,0,.92);backdrop-filter:blur(4px);cursor:zoom-out;
     }
     .lightbox[hidden]{display:none!important}
-    .lightbox img{max-width:95vw;max-height:88vh;border-radius:8px;border:1px solid var(--border-strong);box-shadow:0 24px 64px rgba(0,0,0,.7)}
+    .lightbox img{max-width:95vw;max-height:88vh;border-radius:8px;border:1px solid var(--border-strong)}
 
-    /* Responsive */
     @media(max-width:980px){
-      .feat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-      .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .hero-grid{grid-template-columns:1fr}
+      .hero-visual{min-height:300px}
+      #molCanvas{height:300px}
+      .sim-inputs,.sim-outputs{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .feat-grid,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
     }
     @media(max-width:720px){
       .nav-links{display:none}
-      .shot-grid,.plant-grid,.feat-grid,.steps{grid-template-columns:1fr}
-      .hero{padding:52px 0 36px}
+      .shot-grid,.plant-grid,.feat-grid,.steps,.sim-inputs,.sim-outputs{grid-template-columns:1fr}
+      .hero{padding:48px 0 40px}
       section.sec{padding:48px 0}
-      .cta-box{padding:28px 20px}
+      .sim-box{padding:18px}
+      .cta-box{padding:28px 18px}
     }
   </style>
 </head>
@@ -246,12 +313,12 @@
   <div class="nav-inner">
     <a class="brand" href="#top">
       <span class="logo">NC</span>
-      <span>Nira Chemicals<small>Process Simulation • V10</small></span>
+      <span>Nira Chemicals<small>Process Simulation &bull; V10</small></span>
     </a>
     <nav class="nav-links" aria-label="Primary navigation">
-      <a href="#demo">Demo</a>
+      <a href="#try-it">Live Demo</a>
+      <a href="#demo">Walkthrough</a>
       <a href="#screenshots">Screenshots</a>
-      <a href="#features">Features</a>
       <a href="#plants">Plants</a>
       <a href="#tutorial">Tutorial</a>
     </nav>
@@ -262,46 +329,131 @@
 
 <main id="top">
   <section class="hero">
-    <div class="wrap">
-      <div class="eyebrow">Offline • Open Source • MIT License</div>
-      <h1>Chemical Process Simulation in <span>One File</span></h1>
-      <p class="lead">
-        Nira Chemicals V10 is an offline engineering workbench for learning and preliminary mass-and-energy balances.
-        No server, no paywall, no fake numbers &mdash; every result cites its model scope and closes to machine precision.
-      </p>
-      <div class="hero-cta">
-        <a class="btn primary" href="#download">Download &amp; Run</a>
-        <a class="btn" href="https://github.com/1221febmay-collab/Nira-Chemicals-V10" target="_blank" rel="noopener">View on GitHub</a>
-        <a class="btn" href="#tutorial">5-Step Tutorial</a>
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Offline &bull; Open Source &bull; MIT License</div>
+        <h1>Chemical Process Simulation in <span>One File</span></h1>
+        <p class="lead">
+          Engineering-grade learning workbench for mass-and-energy balances, VLE, FUG distillation, and dynamic PID loops.
+          Zero server, zero paywall, and every result carries an honest model label.
+        </p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#try-it">Try Live Mini-Demo</a>
+          <a class="btn" href="#download">Download ZIP</a>
+          <a class="btn" href="https://github.com/1221febmay-collab/Nira-Chemicals-V10" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+        <div class="badges">
+          <span class="badge ok">53/53 Engine Tests</span>
+          <span class="badge ok">95/95 Acceptance Tests</span>
+          <span class="badge ok">60/60 Benchmarks</span>
+          <span class="badge info">100% Offline</span>
+        </div>
       </div>
-      <div class="badges">
-        <span class="badge ok">53/53 Engine Tests</span>
-        <span class="badge ok">95/95 Acceptance Tests</span>
-        <span class="badge ok">60/60 Benchmarks</span>
-        <span class="badge info">100% Offline</span>
-        <span class="badge warn">Training Prototype</span>
+
+      <div class="hero-visual" aria-label="Interactive 3D molecular visualization">
+        <canvas id="molCanvas"></canvas>
+        <div class="mol-caption">
+          <span>3D ACETIC ACID &bull; CH&#8323;COOH</span>
+          <span>MOVE MOUSE TO TILT</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="demo" class="demo-section">
+  <!-- Live Interactive Mini-Simulator (zero download required) -->
+  <section id="try-it" class="sec alt">
     <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">Try It Right Now</div>
+        <h2>Live Mini-Simulator &mdash; No Download Needed</h2>
+        <p>Change feed flows or conversion below and see instant stoichiometric mass &amp; enthalpy results using real NIST SRD 69 data from the repository.</p>
+      </div>
+      <div class="sim-box">
+        <div class="sim-top">
+          <div>
+            <strong>Acetic Acid Carbonylation &middot; CH&#8323;OH + CO &rarr; CH&#8323;COOH</strong>
+            <span class="badge warn" style="margin-left:8px">SIMPLIFIED &mdash; PRESCRIBED CONVERSION</span>
+          </div>
+          <div class="sim-presets">
+            <button type="button" class="sim-preset" data-meoh="100" data-co="105" data-conv="0.95">Default</button>
+            <button type="button" class="sim-preset" data-meoh="100" data-co="100" data-conv="1">Stoich 100%</button>
+            <button type="button" class="sim-preset" data-meoh="120" data-co="80" data-conv="0.9">CO-Lean</button>
+          </div>
+        </div>
+        <div class="sim-inputs">
+          <div class="sim-field">
+            <label for="demoMeoh">CH&#8323;OH Feed (kmol/h)</label>
+            <input id="demoMeoh" type="number" min="0" step="1" value="100">
+          </div>
+          <div class="sim-field">
+            <label for="demoCo">CO Feed (kmol/h)</label>
+            <input id="demoCo" type="number" min="0" step="1" value="105">
+          </div>
+          <div class="sim-field">
+            <label for="demoH2o">H&#8322;O Inert (kmol/h)</label>
+            <input id="demoH2o" type="number" min="0" step="1" value="0">
+          </div>
+          <div class="sim-field">
+            <label for="demoConv">Conversion X (0&ndash;1)</label>
+            <input id="demoConv" type="number" min="0" max="1" step="0.01" value="0.95">
+          </div>
+        </div>
+        <div class="sim-outputs">
+          <div class="sim-kpi">
+            <small>CH&#8323;COOH Product</small>
+            <b id="outProd">&mdash;</b>
+            <span id="outProdMol">&mdash;</span>
+          </div>
+          <div class="sim-kpi">
+            <small>Limiting Reactant</small>
+            <b id="outLim">&mdash;</b>
+            <span id="outExt">&mdash;</span>
+          </div>
+          <div class="sim-kpi">
+            <small>Reaction Heat (gas)</small>
+            <b id="outHeat">&mdash;</b>
+            <span>NIST SRD 69 (298.15 K)</span>
+          </div>
+          <div class="sim-kpi">
+            <small>Mass Balance Closure</small>
+            <b id="outClosure">&mdash;</b>
+            <span id="outFeedTot">&mdash;</span>
+          </div>
+        </div>
+        <div id="demoErr" class="sim-err" hidden></div>
+        <p class="sim-note">
+          Real calculation from Nira's <code>acetic-engine.js</code> (MW: CH&#8323;OH 32.0419, CO 28.0101, CH&#8323;COOH 60.052, H&#8322;O 18.0153; &Delta;H&deg;<sub>rxn,298</sub> = &minus;120.73 kJ/mol gas phase).
+          Catalyst kinetics, HI promoter, WGS side reaction, and non-ideal VLE are <strong>not modeled</strong>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo GIF -->
+  <section id="demo" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">Walkthrough</div>
+        <h2>See the Full Workstation in Action</h2>
+        <p>Start a plant, inspect live streams, run troubleshooting scenarios, and export trends offline.</p>
+      </div>
       <div class="frame">
         <div class="frame-bar">
           <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-          <span class="frame-title">Nira Chemicals V10 — Connected PFD / DCS Live Demo</span>
+          <span class="frame-title">Nira Chemicals V10 &mdash; Connected PFD / DCS</span>
         </div>
         <img src="screenshots/demo.gif" alt="Animated walkthrough of Nira Chemicals V10 process simulator">
       </div>
     </div>
   </section>
 
+  <!-- Screenshots -->
   <section id="screenshots" class="sec alt">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-kicker">Inside the App</div>
-        <h2>Screenshots from the Live Workstation</h2>
-        <p>Dark engineering workspace inspired by Aspen/DWSIM. Click any screenshot to enlarge.</p>
+        <div class="sec-kicker">Screenshots</div>
+        <h2>Inside the Desktop-Style Workspace</h2>
+        <p>Click any screenshot to inspect it full size.</p>
       </div>
       <div class="shot-grid">
         <figure class="shot" data-zoom="screenshots/launcher.png">
@@ -310,166 +462,132 @@
         </figure>
         <figure class="shot" data-zoom="screenshots/plant-library.png">
           <img src="screenshots/plant-library.png" alt="Ready-made plant library with model badges">
-          <figcaption><strong>Ready Plant Library</strong>Honest solver classification badges clearly separate verified, prescribed, and educational routes.</figcaption>
+          <figcaption><strong>Ready Plant Library</strong>Honest badges separate verified, prescribed, equilibrium-limit, and educational routes.</figcaption>
         </figure>
         <figure class="shot" data-zoom="screenshots/nitrogen-plant.png">
           <img src="screenshots/nitrogen-plant.png" alt="Nitrogen PSA plant running with live PFD and KPI tiles">
-          <figcaption><strong>Nitrogen PSA Plant (Running)</strong>Connected PFD/DCS canvas, live KPI telemetry strip, collapsible left/right panels, and advisories.</figcaption>
+          <figcaption><strong>Nitrogen PSA Plant (Running)</strong>Connected PFD/DCS canvas, KPI telemetry strip, collapsible side panels, and advisories.</figcaption>
         </figure>
         <figure class="shot" data-zoom="screenshots/micas-result.png">
           <img src="screenshots/micas-result.png" alt="Micas Organics 3,3-DCB educational solver output">
-          <figcaption><strong>Micas 3,3'-DCB Educational Solver</strong>Transparent stoichiometric balance with exact elemental closure and explicit NOT MODELED limits.</figcaption>
+          <figcaption><strong>Micas 3,3'-DCB Educational Solver</strong>Stoichiometric balance with elemental closure and explicit NOT MODELED notes.</figcaption>
         </figure>
       </div>
     </div>
   </section>
 
+  <!-- Features -->
   <section id="features" class="sec">
     <div class="wrap">
       <div class="sec-head">
         <div class="sec-kicker">Capabilities</div>
-        <h2>Built for Real Learning &amp; Engineering Honesty</h2>
-        <p>Every model runs in JavaScript right inside your browser with verified thermodynamic references.</p>
+        <h2>Engineered for Transparency</h2>
+        <p>Every calculation runs locally in JavaScript with verified NIST and literature references.</p>
       </div>
       <div class="feat-grid">
         <div class="card">
           <div class="card-icon">PFD</div>
           <h3>Connected PFD / DCS</h3>
-          <p>Interactive flowsheets with light PFD and dark DCS/HMI modes, clickable streams, equipment faceplates, live KPIs, and zoom/pan.</p>
+          <p>Interactive flowsheets with light PFD and dark DCS/HMI modes, clickable streams, equipment faceplates, live KPIs, and edge panel toggles.</p>
         </div>
         <div class="card">
           <div class="card-icon">10</div>
           <h3>Free Flowsheet Builder</h3>
-          <p>Build custom plants with 10 unit ops: mixer, splitter, separator, flash, reactor, compressor, pump, valve, heater/cooler, and heat exchanger.</p>
+          <p>10 unit operations: mixer, splitter, separator, flash, reactor, compressor, pump, valve, heater/cooler, and heat exchanger.</p>
         </div>
         <div class="card">
           <div class="card-icon">EOS</div>
           <h3>Thermodynamics &amp; VLE</h3>
-          <p>Peng-Robinson EOS &amp; PT-flash, NRTL &amp; Wilson activity models, methanol-water &amp; ethanol-water T-xy diagrams, and FUG shortcut distillation.</p>
+          <p>Peng-Robinson EOS &amp; PT-flash, NRTL &amp; Wilson activity models, CH&#8323;OH&ndash;H&#8322;O &amp; C&#8322;H&#8325;OH&ndash;H&#8322;O T-xy curves, and FUG distillation sizing.</p>
         </div>
         <div class="card">
           <div class="card-icon">PID</div>
           <h3>Dynamics Lab &amp; Historian</h3>
-          <p>Simplified gas-buffer tank with PID control, alarms, interlocks, before/after step-change charts, and CSV export.</p>
+          <p>Gas-buffer tank PID pressure control, alarms, interlocks, before/after step-change trend charts, and CSV export.</p>
         </div>
         <div class="card">
           <div class="card-icon">CHK</div>
           <h3>Honest Refusals Only</h3>
-          <p>Missing data, out-of-range inputs, and unmodeled units stop with a plain reason. Failed runs never show stale or invented numbers.</p>
+          <p>Missing data, out-of-range inputs, and unmodeled units stop with a plain reason. Failed runs never show stale numbers.</p>
         </div>
         <div class="card">
           <div class="card-icon">OFF</div>
           <h3>Single-File Offline</h3>
-          <p>Runs locally by opening <code>index.html</code> in any modern browser. Backed by automated engine, acceptance, and locked benchmark suites.</p>
+          <p>Open <code>index.html</code> in any modern browser. Validated by 53 engine tests, 95 acceptance tests, and 60 locked benchmarks.</p>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- Plants -->
   <section id="plants" class="sec alt">
     <div class="wrap">
       <div class="sec-head">
         <div class="sec-kicker">Plant Library</div>
         <h2>Six Runnable Process Plants</h2>
-        <p>Each plant carries an explicit model scope label so you always know what is solved and what is simplified.</p>
+        <p>Every plant displays its exact modeling scope so you always know what is computed.</p>
       </div>
       <div class="plant-grid">
         <div class="plant">
-          <div class="plant-top">
-            <h3>Nitrogen PSA Plant</h3>
-            <span class="badge ok">RUNNABLE / VERIFIED</span>
-          </div>
+          <div class="plant-top"><h3>Nitrogen PSA Plant</h3><span class="badge ok">RUNNABLE / VERIFIED</span></div>
           <p>Stage 2A air separation with isentropic compressor (1- or 2-stage intercooled), aftercooler energy balance, and stage pressure drops.</p>
-          <div class="metric">Default: 108.6 kg/h N₂ product · Mass &amp; energy closed</div>
+          <div class="metric">Default: 108.6 kg/h N&#8322; product &middot; Mass &amp; energy closed</div>
         </div>
         <div class="plant">
-          <div class="plant-top">
-            <h3>Nitrogen Membrane Plant</h3>
-            <span class="badge ok">RUNNABLE / VERIFIED</span>
-          </div>
+          <div class="plant-top"><h3>Nitrogen Membrane Plant</h3><span class="badge ok">RUNNABLE / VERIFIED</span></div>
           <p>Stage 2A hollow-fiber membrane route with configurable recovery, purity, compression staging, and valve throttling.</p>
           <div class="metric">Input-driven steady-state mass &amp; energy balance</div>
         </div>
         <div class="plant">
-          <div class="plant-top">
-            <h3>Ammonia (Haber-Bosch)</h3>
-            <span class="badge warn">PRESCRIBED CONVERSION</span>
-          </div>
-          <p>Synthesis loop with N₂ + 3H₂ ⇌ 2NH₃ stoichiometry, recycle/purge tear-stream convergence, and NIST standard reaction enthalpy.</p>
-          <div class="metric">Default: 178.1 kg/h NH₃ product · Atomic N/H/Ar closed</div>
+          <div class="plant-top"><h3>Ammonia (Haber-Bosch)</h3><span class="badge warn">PRESCRIBED CONVERSION</span></div>
+          <p>Synthesis loop with N&#8322; + 3H&#8322; &#8652; 2NH&#8323; stoichiometry, recycle/purge tear-stream convergence, and NIST standard reaction enthalpy.</p>
+          <div class="metric">Default: 178.1 kg/h NH&#8323; product &middot; Atomic N/H/Ar closed</div>
         </div>
         <div class="plant">
-          <div class="plant-top">
-            <h3>Methanol (Low-P / e-Methanol)</h3>
-            <span class="badge info">EQUILIBRIUM LIMIT</span>
-          </div>
-          <p>Dual CO/CO₂ hydrogenation loop with Peng-Robinson fugacity equilibrium limit (kinetics not modeled), flash, and distillation splits.</p>
-          <div class="metric">Default: 190.0 kg/h CH₃OH from 250 kg/h fresh feed</div>
+          <div class="plant-top"><h3>Methanol (Low-P / e-Methanol)</h3><span class="badge info">EQUILIBRIUM LIMIT</span></div>
+          <p>Dual CO/CO&#8322; hydrogenation loop with Peng-Robinson fugacity equilibrium limit (kinetics not modeled), flash, and distillation splits.</p>
+          <div class="metric">Default: 190.0 kg/h CH&#8323;OH from 250 kg/h fresh feed</div>
         </div>
         <div class="plant">
-          <div class="plant-top">
-            <h3>Acetic Acid (Carbonylation)</h3>
-            <span class="badge warn">PRESCRIBED CONVERSION</span>
-          </div>
-          <p>Stage 2B-3 CH₃OH + CO → CH₃COOH steady-state stoichiometric balance with NIST SRD 69 reaction enthalpy and unit-by-unit streams.</p>
-          <div class="metric">Input-driven · Exact C / H / O elemental closure</div>
+          <div class="plant-top"><h3>Acetic Acid (Carbonylation)</h3><span class="badge warn">PRESCRIBED CONVERSION</span></div>
+          <p>Stage 2B-3 CH&#8323;OH + CO &rarr; CH&#8323;COOH steady-state stoichiometric balance with NIST SRD 69 reaction enthalpy and unit-by-unit streams.</p>
+          <div class="metric">Input-driven &middot; Exact C / H / O elemental closure</div>
         </div>
         <div class="plant warn-accent">
-          <div class="plant-top">
-            <h3>Micas Organics · 3,3'-DCB</h3>
-            <span class="badge warn">EDUCATIONAL</span>
-          </div>
-          <p>Educational stoichiometric hydrogenation balance (2 ONCB + 5 H₂ → 3,3'-DCB + 4 H₂O) with inert toluene and honest NOT MODELED notes.</p>
-          <div class="metric">Educational balance · Kinetics &amp; enthalpy not modeled</div>
+          <div class="plant-top"><h3>Micas Organics &middot; 3,3'-DCB</h3><span class="badge warn">EDUCATIONAL</span></div>
+          <p>Educational stoichiometric hydrogenation balance (2 ONCB + 5 H&#8322; &rarr; 3,3'-DCB + 4 H&#8322;O) with inert toluene and honest NOT MODELED notes.</p>
+          <div class="metric">Educational balance &middot; Kinetics &amp; enthalpy not modeled</div>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- 5-Step Tutorial -->
   <section id="tutorial" class="sec">
     <div class="wrap">
       <div class="sec-head">
         <div class="sec-kicker">Quick Start</div>
         <h2>5-Step Tutorial</h2>
-        <p>Run your first simulation in under a minute &mdash; the same guide is built right into the app's top bar.</p>
+        <p>Run your first simulation in under a minute.</p>
       </div>
       <ol class="steps">
-        <li class="step">
-          <span class="step-num">1</span>
-          <h3>Choose a Plant</h3>
-          <p>Open <strong>Chemical &amp; Route Finder</strong> and click <strong>Open &amp; Start</strong> on Nitrogen, Ammonia, Methanol, or Acetic Acid.</p>
-        </li>
-        <li class="step">
-          <span class="step-num">2</span>
-          <h3>Click START</h3>
-          <p>Press <strong>START</strong> in the Plant toolbar to run the steady-state solver and populate the 6 live KPI telemetry tiles.</p>
-        </li>
-        <li class="step">
-          <span class="step-num">3</span>
-          <h3>Inspect a Unit</h3>
-          <p>Single-click any unit or pipe to open the <strong>Side Panel</strong>. Use the edge <code>&lt; / &gt;</code> buttons to toggle panels or double-click for fullscreen.</p>
-        </li>
-        <li class="step">
-          <span class="step-num">4</span>
-          <h3>Check Results</h3>
-          <p>Open the bottom dock (<strong>Stream Table</strong>, <strong>Flowsheet Run</strong>, <strong>Free Builder</strong>, <strong>Dynamics Lab</strong>) and <strong>Trends &amp; Records</strong>.</p>
-        </li>
-        <li class="step">
-          <span class="step-num">5</span>
-          <h3>Change Inputs</h3>
-          <p>Adjust feed, pressure, conversion, or valve opening, or run VLE, FUG, and sizing tools. Always verify the model honesty badge.</p>
-        </li>
+        <li class="step"><span class="step-num">1</span><h3>Choose a Plant</h3><p>Open <strong>Chemical &amp; Route Finder</strong> and click <strong>Open &amp; Start</strong> on a runnable plant.</p></li>
+        <li class="step"><span class="step-num">2</span><h3>Click START</h3><p>Press <strong>START</strong> in the Plant toolbar to solve and view the 6 live KPI tiles.</p></li>
+        <li class="step"><span class="step-num">3</span><h3>Inspect a Unit</h3><p>Click any unit or pipe for the <strong>Side Panel</strong>. Use edge <code>&lt; / &gt;</code> buttons to toggle panels.</p></li>
+        <li class="step"><span class="step-num">4</span><h3>Check Results</h3><p>Explore <strong>Stream Table</strong>, <strong>Flowsheet Run</strong>, <strong>Free Builder</strong>, and <strong>Trends &amp; Records</strong>.</p></li>
+        <li class="step"><span class="step-num">5</span><h3>Change Inputs</h3><p>Adjust feed, pressure, conversion, or valves, and run VLE, FUG, and sizing tools.</p></li>
       </ol>
     </div>
   </section>
 
+  <!-- Download CTA -->
   <section id="download" class="sec alt">
     <div class="wrap">
       <div class="cta-box">
-        <h2>Ready to Try Nira Chemicals V10?</h2>
-        <p>Clone the repository or download the ZIP, then open <code>index.html</code> directly in your browser. Zero installation required.</p>
+        <h2>Ready to Run Nira Chemicals V10?</h2>
+        <p>Clone the repo or download the ZIP, then open <code>index.html</code> in any browser. No installation required.</p>
         <div class="cmd">git clone https://github.com/1221febmay-collab/Nira-Chemicals-V10.git<br>cd Nira-Chemicals-V10<br># Open index.html in Chrome / Edge / Firefox<br># Optional tests: node validation\vc-all.test.js</div>
-        <div class="hero-cta" style="margin-bottom:0">
+        <div class="hero-cta" style="justify-content:center;margin-bottom:0">
           <!-- Replace 1221febmay-collab with your GitHub username when publishing -->
           <a class="btn primary" href="https://github.com/1221febmay-collab/Nira-Chemicals-V10/archive/refs/heads/main.zip" target="_blank" rel="noopener">Download ZIP</a>
           <a class="btn" href="https://github.com/1221febmay-collab/Nira-Chemicals-V10" target="_blank" rel="noopener">Star on GitHub</a>
@@ -489,20 +607,217 @@
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged screenshot">
   <img id="lightboxImg" src="" alt="Enlarged application screenshot">
 </div>
+
 <script>
-  (function(){
-    var lb = document.getElementById('lightbox');
-    var img = document.getElementById('lightboxImg');
-    document.querySelectorAll('.shot[data-zoom]').forEach(function(fig){
-      fig.addEventListener('click', function(){
-        img.src = fig.getAttribute('data-zoom');
-        lb.hidden = false;
-      });
+/* 1. Lightweight 3D Acetic Acid (CH3COOH) canvas — mouse-reactive, pauses offscreen */
+(function(){
+  var canvas = document.getElementById('molCanvas');
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext('2d');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Approximate 3D coordinates (Angstrom-like layout) for CH3COOH
+  var atoms = [
+    { x:-1.10, y: 0.05, z: 0.00, r:17, c:'#4b5563', h:'#9ca3af', l:'C' }, // C1 (methyl)
+    { x: 0.42, y: 0.05, z: 0.00, r:17, c:'#4b5563', h:'#9ca3af', l:'C' }, // C2 (carboxyl)
+    { x: 1.05, y: 1.15, z: 0.05, r:15, c:'#0d9488', h:'#5eead4', l:'O' }, // =O
+    { x: 1.12, y:-1.08, z:-0.05, r:15, c:'#0d9488', h:'#5eead4', l:'O' }, // -OH oxygen
+    { x: 2.02, y:-0.96, z:-0.05, r:10, c:'#94a3b8', h:'#f1f5f9', l:'H' }, // -OH hydrogen
+    { x:-1.52, y: 0.85, z: 0.58, r:10, c:'#94a3b8', h:'#f1f5f9', l:'H' },
+    { x:-1.52, y:-0.86, z: 0.48, r:10, c:'#94a3b8', h:'#f1f5f9', l:'H' },
+    { x:-1.46, y: 0.16, z:-1.02, r:10, c:'#94a3b8', h:'#f1f5f9', l:'H' }
+  ];
+  var bonds = [
+    [0,1,1],[1,2,2],[1,3,1],[3,4,1],[0,5,1],[0,6,1],[0,7,1]
+  ];
+
+  var rotY = 0.4, rotX = 0.25, targetX = 0.25, targetY = 0, mx = 0, my = 0;
+  var w = 0, h = 0, dpr = 1, running = true;
+
+  function resize(){
+    var rect = canvas.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = Math.max(240, rect.width);
+    h = Math.max(240, rect.height);
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  canvas.addEventListener('mousemove', function(e){
+    var r = canvas.getBoundingClientRect();
+    mx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+    my = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    targetY = mx * 0.9;
+    targetX = 0.22 - my * 0.55;
+  });
+  canvas.addEventListener('mouseleave', function(){ targetX = 0.25; targetY = 0; });
+
+  function project(p, ay, ax){
+    var cy = Math.cos(ay), sy = Math.sin(ay);
+    var cx = Math.cos(ax), sx = Math.sin(ax);
+    var x1 = p.x * cy - p.z * sy;
+    var z1 = p.x * sy + p.z * cy;
+    var y2 = p.y * cx - z1 * sx;
+    var z2 = p.y * sx + z1 * cx;
+    var dist = 5.4;
+    var scale = Math.min(w, h) * 0.21 * (dist / (dist - z2));
+    return { x: w * 0.5 + x1 * scale, y: h * 0.48 - y2 * scale, z: z2, s: scale / 62, a: p };
+  }
+
+  function draw(){
+    ctx.clearRect(0, 0, w, h);
+
+    // Subtle orbital ring
+    ctx.save();
+    ctx.strokeStyle = 'rgba(45,212,191,0.14)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.ellipse(w * 0.5, h * 0.48, Math.min(w, h) * 0.39, Math.min(w, h) * 0.14, -0.18, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+
+    var ay = rotY + targetY * 0.6;
+    var ax = rotX + (targetX - rotX) * 0.1;
+    var pts = atoms.map(function(a){ return project(a, ay, ax); });
+
+    // Depth-sort bonds
+    var sortedBonds = bonds.map(function(b){
+      return { a: pts[b[0]], b: pts[b[1]], order: b[2], z: (pts[b[0]].z + pts[b[1]].z) / 2 };
+    }).sort(function(u, v){ return u.z - v.z; });
+
+    sortedBonds.forEach(function(b){
+      var dx = b.b.x - b.a.x, dy = b.b.y - b.a.y, len = Math.hypot(dx, dy) || 1;
+      var nx = -dy / len, ny = dx / len;
+      ctx.strokeStyle = 'rgba(148,163,184,0.48)';
+      ctx.lineWidth = b.order === 2 ? 2.5 : 3.2;
+      ctx.lineCap = 'round';
+      if (b.order === 2) {
+        for (var o = -3.5; o <= 3.5; o += 7) {
+          ctx.beginPath();
+          ctx.moveTo(b.a.x + nx * o, b.a.y + ny * o);
+          ctx.lineTo(b.b.x + nx * o, b.b.y + ny * o);
+          ctx.stroke();
+        }
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(b.a.x, b.a.y);
+        ctx.lineTo(b.b.x, b.b.y);
+        ctx.stroke();
+      }
     });
-    function closeLb(){ lb.hidden = true; img.src = ''; }
-    lb.addEventListener('click', closeLb);
-    document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape' && !lb.hidden) closeLb(); });
-  })();
+
+    // Depth-sort atoms
+    pts.slice().sort(function(u, v){ return u.z - v.z; }).forEach(function(p){
+      var rad = Math.max(7, p.a.r * p.s);
+      var grad = ctx.createRadialGradient(p.x - rad * 0.35, p.y - rad * 0.35, rad * 0.1, p.x, p.y, rad);
+      grad.addColorStop(0, p.a.h);
+      grad.addColorStop(0.7, p.a.c);
+      grad.addColorStop(1, '#070a0e');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      if (rad >= 11) {
+        ctx.fillStyle = '#04100f';
+        ctx.font = '700 ' + Math.round(rad * 0.72) + 'px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(p.a.l, p.x, p.y + 0.5);
+      }
+    });
+  }
+
+  function tick(){
+    if (!running) return;
+    if (!reduced) rotY += 0.006;
+    rotX += (targetX - rotX) * 0.05;
+    draw();
+    requestAnimationFrame(tick);
+  }
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(entries){
+      var vis = entries[0].isIntersecting;
+      if (vis && !running) { running = true; requestAnimationFrame(tick); }
+      else if (!vis) { running = false; }
+    }).observe(canvas);
+  }
+  draw();
+  if (!reduced) requestAnimationFrame(tick);
+})();
+
+/* 2. Live Interactive Mini-Simulator (NIST SRD 69 Acetic Acid stoichiometry) */
+(function(){
+  var MW = { CH3OH: 32.0419, CO: 28.0101, CH3COOH: 60.052, H2O: 18.0153 };
+  var DH_RXN_KJ_KMOL = -120730;
+  var meohEl = document.getElementById('demoMeoh');
+  var coEl   = document.getElementById('demoCo');
+  var h2oEl  = document.getElementById('demoH2o');
+  var convEl = document.getElementById('demoConv');
+  var errEl  = document.getElementById('demoErr');
+
+  function calc(){
+    var meoh = parseFloat(meohEl.value);
+    var co   = parseFloat(coEl.value);
+    var h2o  = parseFloat(h2oEl.value);
+    var X    = parseFloat(convEl.value);
+    if (![meoh,co,h2o,X].every(Number.isFinite) || meoh < 0 || co < 0 || h2o < 0 || X < 0 || X > 1 || (meoh + co + h2o) <= 0) {
+      errEl.hidden = false;
+      errEl.textContent = 'Enter non-negative feeds (total > 0) and conversion X between 0 and 1.';
+      ['outProd','outLim','outHeat','outClosure'].forEach(function(id){ document.getElementById(id).textContent = '—'; });
+      return;
+    }
+    errEl.hidden = true;
+    var lim = meoh < co ? 'CH₃OH' : (co < meoh ? 'CO' : 'Stoich 1:1');
+    var xi = Math.min(meoh, co) * X;
+    var prodKgH = xi * MW.CH3COOH;
+    var feedKgH = meoh * MW.CH3OH + co * MW.CO + h2o * MW.H2O;
+    var outKgH  = (meoh - xi) * MW.CH3OH + (co - xi) * MW.CO + xi * MW.CH3COOH + h2o * MW.H2O;
+    var closure = Math.abs(feedKgH - outKgH);
+    var heatKw  = (xi * DH_RXN_KJ_KMOL) / 3600;
+
+    document.getElementById('outProd').textContent = prodKgH.toFixed(1) + ' kg/h';
+    document.getElementById('outProdMol').textContent = xi.toFixed(2) + ' kmol/h CH₃COOH';
+    document.getElementById('outLim').textContent = lim;
+    document.getElementById('outExt').textContent = 'Extent ξ = ' + xi.toFixed(2) + ' kmol/h';
+    document.getElementById('outHeat').textContent = heatKw.toFixed(1) + ' kW';
+    document.getElementById('outClosure').textContent = closure.toExponential(1) + ' kg/h';
+    document.getElementById('outFeedTot').textContent = 'Total feed ' + feedKgH.toFixed(1) + ' kg/h';
+  }
+
+  [meohEl, coEl, h2oEl, convEl].forEach(function(el){ el.addEventListener('input', calc); });
+  document.querySelectorAll('.sim-preset').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      meohEl.value = btn.dataset.meoh;
+      coEl.value = btn.dataset.co;
+      h2oEl.value = '0';
+      convEl.value = btn.dataset.conv;
+      calc();
+    });
+  });
+  calc();
+})();
+
+/* 3. Screenshot Lightbox */
+(function(){
+  var lb = document.getElementById('lightbox');
+  var img = document.getElementById('lightboxImg');
+  document.querySelectorAll('.shot[data-zoom]').forEach(function(fig){
+    fig.addEventListener('click', function(){
+      img.src = fig.getAttribute('data-zoom');
+      lb.hidden = false;
+    });
+  });
+  function closeLb(){ lb.hidden = true; img.src = ''; }
+  lb.addEventListener('click', closeLb);
+  document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape' && !lb.hidden) closeLb(); });
+})();
 </script>
 </body>
 </html>
